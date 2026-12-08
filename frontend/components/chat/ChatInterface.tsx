@@ -1,5 +1,7 @@
 'use client';
 
+import { useEffect, useState } from 'react';
+import { ImageIcon } from 'lucide-react';
 import { InputPanel } from './InputPanel';
 import { ChatMessage } from './ChatMessage';
 import { PipelineProgress } from '@/components/demo/PipelineProgress';
@@ -7,6 +9,8 @@ import { Button } from '@/components/ui/button';
 import { GenerationMetadata } from '@/lib/api/types';
 import { useChatStore } from '@/lib/stores/chatStore';
 import { useGenerate } from '@/lib/hooks/useGenerate';
+import { loadSampleScreenshot } from '@/lib/demo/sampleScreenshot';
+import { preloadVerifier } from '@/lib/verify/client';
 import { toast } from 'sonner';
 
 const EXAMPLE_PROMPTS = [
@@ -26,6 +30,9 @@ function summarize(total: number, metadata?: GenerationMetadata): string {
     avg_style_match: styleMatch,
     validated_by: validators,
     duplicates_removed: duplicates,
+    detected_category: category,
+    verified_count: verified,
+    rejected_drafts: rejected,
   } = metadata ?? {};
 
   const sources: string[] = [];
@@ -38,6 +45,15 @@ function summarize(total: number, metadata?: GenerationMetadata): string {
   summary += '.';
 
   const checks: string[] = [];
+  if (verified != null) {
+    const share = verified === total ? `all ${total}` : `${verified} of ${total}`;
+    checks.push(`${share} passed symbolic verification`);
+  }
+  if (rejected?.length) {
+    // The pool's questions all pass, so the rejected drafts shown are saved real outputs re-checked
+    // live; say so rather than implying this run generated them.
+    checks.push(`${plural(rejected.length, 'saved draft')} re-checked and rejected`);
+  }
   if (validators?.length) checks.push(`answers cross-checked by ${validators.join(' and ')}`);
   if (duplicates) checks.push(`${plural(duplicates, 'near-duplicate')} removed`);
   if (checks.length > 0) {
@@ -45,12 +61,20 @@ function summarize(total: number, metadata?: GenerationMetadata): string {
     summary += ` ${sentence.charAt(0).toUpperCase()}${sentence.slice(1)}.`;
   }
 
+  if (category) summary += ` Matched topic: ${category.replace(/_/g, ' ')}.`;
+
   return summary;
 }
 
 export function ChatInterface() {
   const { messages, addMessage, setGenerating, isGenerating } = useChatStore();
   const generateMutation = useGenerate();
+  const [isLoadingSample, setLoadingSample] = useState(false);
+
+  // SymPy is a large download, so fetch it while the visitor is still reading.
+  useEffect(() => {
+    preloadVerifier();
+  }, []);
 
   const handleSubmit = async (data: {
     description: string;
@@ -58,13 +82,23 @@ export function ChatInterface() {
     targetDifficulty?: number;
     file?: File;
   }) => {
+    // Read the store directly: a click queued behind a slow sample fetch would see stale props,
+    // and two runs at once would each clear isGenerating when they finish.
+    if (useChatStore.getState().isGenerating) return;
+
     // Add user message
     addMessage({
       id: Date.now().toString(),
       role: 'user',
-      content: data.description || 'Generate questions from uploaded file',
+      content: data.description || 'Generate questions like this screenshot',
       timestamp: new Date(),
-      metadata: { file_name: data.file?.name },
+      metadata: {
+        file_name: data.file?.name,
+        // Never revoked: the preview stays in the chat history for the session.
+        image_url: data.file?.type.startsWith('image/')
+          ? URL.createObjectURL(data.file)
+          : undefined,
+      },
     });
 
     setGenerating(true);
@@ -84,7 +118,11 @@ export function ChatInterface() {
         role: 'assistant',
         content: summarize(result.questions.length, result.metadata),
         timestamp: new Date(),
-        metadata: { questions: result.questions, generation: result.metadata },
+        metadata: {
+          questions: result.questions,
+          generation: result.metadata,
+          errors: result.errors?.length ? result.errors : undefined,
+        },
       });
 
       toast.success(`Generated ${result.questions.length} questions!`);
@@ -100,6 +138,19 @@ export function ChatInterface() {
       });
     } finally {
       setGenerating(false);
+    }
+  };
+
+  const handleSampleScreenshot = async () => {
+    setLoadingSample(true);
+    try {
+      const file = await loadSampleScreenshot();
+      void handleSubmit({ description: '', numQuestions: 5, targetDifficulty: 50, file });
+    } catch (error) {
+      console.error('Sample screenshot error:', error);
+      toast.error('Could not load the sample screenshot.');
+    } finally {
+      setLoadingSample(false);
     }
   };
 
@@ -139,6 +190,15 @@ export function ChatInterface() {
                   {prompt.description}
                 </Button>
               ))}
+              <Button
+                variant="outline"
+                className="h-auto whitespace-normal border-dashed border-blue-400 bg-blue-50 text-blue-700"
+                disabled={isGenerating || isLoadingSample}
+                onClick={handleSampleScreenshot}
+              >
+                <ImageIcon className="w-4 h-4" />
+                Try it with a sample screenshot
+              </Button>
             </div>
           </div>
         ) : (

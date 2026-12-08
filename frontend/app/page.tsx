@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { CopyX, Database, Download, Gauge, Lock, PenLine, ShieldCheck } from 'lucide-react';
+import { ChartLine, CopyX, Database, Download, Gauge, Lock, PenLine, ShieldCheck, Sigma } from 'lucide-react';
 import { Header } from '@/components/layout/Header';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -22,6 +22,12 @@ const FEATURES = [
     detail: 'Difficulty set on a 0-100 scale instead of vague labels.',
   },
   {
+    icon: Sigma,
+    title: 'Symbolic verification',
+    detail:
+      'Every solution step is checked with SymPy before a question is delivered. Wrong drafts are caught and regenerated.',
+  },
+  {
     icon: ShieldCheck,
     title: 'Multi-model validation',
     detail: 'Answers cross-checked by GPT-4 and Claude.',
@@ -35,6 +41,11 @@ const FEATURES = [
     icon: Download,
     title: 'Export',
     detail: 'Take any question set to PDF or JSON.',
+  },
+  {
+    icon: ChartLine,
+    title: 'Tables and graphs',
+    detail: 'Data tables and graphs generated with each question, the way the SAT presents them.',
   },
 ];
 
@@ -62,7 +73,7 @@ export default function LandingPage() {
           real questions from a question bank with AI-generated variations.
         </p>
 
-        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {FEATURES.map(({ icon: Icon, title, detail }) => (
             <Card key={title} className="bg-white">
               <CardContent className="space-y-2">
@@ -80,7 +91,7 @@ export default function LandingPage() {
             {PIPELINE_STAGES.map((stage, index) => (
               <li
                 key={stage.id}
-                className="flex-1 basis-36 rounded-lg border bg-white p-3 text-center"
+                className="w-full rounded-lg border bg-white p-3 text-center sm:w-[calc(50%-6px)] lg:w-[calc(25%-9px)]"
               >
                 <span className="mx-auto mb-2 flex h-7 w-7 items-center justify-center rounded-full bg-blue-600 text-sm font-semibold text-white">
                   {index + 1}

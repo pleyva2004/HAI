@@ -1,7 +1,27 @@
-import type { ChoiceKey, SATQuestion } from '@/lib/api/types';
+import type {
+  ChoiceKey,
+  DiagramPoint,
+  QuestionDiagram,
+  QuestionGraph,
+  QuestionTable,
+  SATQuestion,
+  VerificationSpec,
+} from '@/lib/api/types';
+import advancedMathSpecs from './verification/advanced_math.json';
+import algebraSpecs from './verification/algebra.json';
+import geometryTrigSpecs from './verification/geometry_trig.json';
+import problemSolvingDataSpecs from './verification/problem_solving_data.json';
+
+// JSON imports widen the string unions in VerificationSpec, hence the double cast.
+const SPECS = {
+  ...algebraSpecs,
+  ...advancedMathSpecs,
+  ...problemSolvingDataSpecs,
+  ...geometryTrigSpecs,
+} as unknown as Record<string, VerificationSpec>;
 
 // id, subcategory, difficulty, predicted correct rate, style match (null = bank item),
-// question, choices A-D, correct answer, explanation
+// question, choices A-D, correct answer, explanation, optional table, graph or diagram
 type Row = [
   string,
   string,
@@ -12,10 +32,11 @@ type Row = [
   [string, string, string, string],
   ChoiceKey,
   string,
+  { table?: QuestionTable; graph?: QuestionGraph; diagram?: QuestionDiagram }?,
 ];
 
 const toQuestions = (category: string, rows: Row[]): SATQuestion[] =>
-  rows.map(([id, subcategory, difficulty, rate, style, question, [A, B, C, D], answer, explanation]) => ({
+  rows.map(([id, subcategory, difficulty, rate, style, question, [A, B, C, D], answer, explanation, figure]) => ({
     id,
     question,
     choices: { A, B, C, D },
@@ -27,7 +48,12 @@ const toQuestions = (category: string, rows: Row[]): SATQuestion[] =>
     predicted_correct_rate: rate,
     style_match_score: style,
     is_real: style === null,
+    ...figure,
   }));
+
+// Points every 0.25 units, so curves drawn as segments look smooth and stay exact.
+const sample = (f: (x: number) => number, from: number, to: number): [number, number][] =>
+  Array.from({ length: (to - from) * 4 + 1 }, (_, i) => [from + i / 4, f(from + i / 4)]);
 
 const ALGEBRA: Row[] = [
   ['sample_alg_1', 'linear_equations', 30, 75, null,
@@ -74,6 +100,44 @@ const ALGEBRA: Row[] = [
     'a(2x + 5) − 3x = 7x + 20\n\nIn the equation above, a is a constant. If the equation has no solution, what is the value of a?',
     ['2', '7/2', '4', '5'], 'D',
     'Rewrite as (2a − 3)x + 5a = 7x + 20. There is no solution when the x-coefficients match and the constants differ: 2a − 3 = 7 gives a = 5, and 5a = 25 ≠ 20.'],
+  ['bank_linear_functions_3', 'linear_functions', 36, 71, null,
+    'The table above shows some values of x and their corresponding values of f(x) for the linear function f. Which equation defines f?',
+    ['f(x) = 2x + 7', 'f(x) = 4x + 3', 'f(x) = 4x + 11', 'f(x) = 8x − 5'], 'B',
+    'The slope is (19 − 11)/(4 − 2) = 8/2 = 4. Using (2, 11): 11 = 4(2) + b, so b = 3 and f(x) = 4x + 3.',
+    { table: { headers: ['x', 'f(x)'], rows: [['2', '11'], ['4', '19'], ['6', '27']] } }],
+  ['ai_linear_functions_2', 'linear_functions', 34, 73, 0.95,
+    'The graph of the linear function f is shown. What is the slope of the graph of y = f(x)?',
+    ['−4/3', '−3/4', '3/4', '4'], 'B',
+    'The line passes through (0, 4) and (4, 1), so the slope is (1 − 4)/(4 − 0) = −3/4.',
+    { graph: {
+      kind: 'function',
+      x_label: 'x',
+      y_label: 'y',
+      x_domain: [-2, 8],
+      y_domain: [-3, 7],
+      x_step: 1,
+      y_step: 1,
+      series: [{ label: 'y = f(x)', points: [[-2, 5.5], [8, -2]] }],
+      description: 'A coordinate plane showing the graph of a line passing through (0, 4) and (4, 1).',
+    } }],
+  ['bank_systems_of_equations_3', 'systems_of_equations', 32, 76, null,
+    'The graphs of two linear equations are shown. What is the solution (x, y) to the system of the two equations?',
+    ['(0, 1)', '(2, 3)', '(3, 2)', '(3.5, 0)'], 'B',
+    'The solution of the system is the point where the two lines intersect, (2, 3). The x-coordinate is listed first.',
+    { graph: {
+      kind: 'function',
+      x_label: 'x',
+      y_label: 'y',
+      x_domain: [-2, 6],
+      y_domain: [-2, 8],
+      x_step: 1,
+      y_step: 1,
+      series: [
+        { points: [[-2, -1], [6, 7]] },
+        { points: [[-0.25, 7.5], [4.25, -1.5]] },
+      ],
+      description: 'A coordinate plane showing two lines, one rising and one falling, that intersect at (2, 3).',
+    } }],
 ];
 
 const ADVANCED_MATH: Row[] = [
@@ -125,6 +189,41 @@ const ADVANCED_MATH: Row[] = [
     'The polynomial q(x) = 2x³ − 5x² + kx + 6, where k is a constant, has x − 2 as a factor. What is the value of k?',
     ['−15', '−2', '−1', '1'], 'C',
     'Since x − 2 is a factor, q(2) = 0: 16 − 20 + 2k + 6 = 0, so 2k = −2 and k = −1.'],
+  ['ai_exponential_functions_3', 'exponential_functions', 66, 45, 0.9,
+    'The table above shows some values of x and their corresponding values of g(x) for the exponential function g. What is the value of g(5)?',
+    ['324', '360', '486', '729'], 'C',
+    'Each increase of 1 in x multiplies g(x) by 96/64 = 1.5. So g(4) = 216 · 1.5 = 324 and g(5) = 324 · 1.5 = 486.',
+    { table: { headers: ['x', 'g(x)'], rows: [['0', '64'], ['1', '96'], ['2', '144'], ['3', '216']] } }],
+  ['ai_quadratics_3', 'quadratics', 82, 31, 0.88,
+    'The graph of y = f(x) is shown, where f(x) = ax² + bx + c and a, b, and c are constants. What is the value of b?',
+    ['−12', '−6', '10', '12'], 'A',
+    'The vertex is (3, −8), so f(x) = a(x − 3)² − 8. The graph passes through (1, 0): 0 = 4a − 8, so a = 2. Expanding 2(x − 3)² − 8 gives 2x² − 12x + 10, so b = −12.',
+    { graph: {
+      kind: 'function',
+      x_label: 'x',
+      y_label: 'y',
+      x_domain: [-1, 7],
+      y_domain: [-10, 12],
+      x_step: 1,
+      y_step: 2,
+      series: [{ label: 'y = f(x)', points: sample((x) => 2 * (x - 3) ** 2 - 8, 0, 6) }],
+      description: 'A coordinate plane showing an upward-opening parabola with vertex (3, −8) that crosses the x-axis at (1, 0) and (5, 0).',
+    } }],
+  ['bank_exponential_functions_3', 'exponential_functions', 60, 50, null,
+    'The graph of the exponential function y = f(x) is shown. Which equation defines f?',
+    ['f(x) = 8 − 4x', 'f(x) = 8 · 2ˣ', 'f(x) = (1/2) · 8ˣ', 'f(x) = 8 · (1/2)ˣ'], 'D',
+    'The graph passes through (0, 8), so the initial value is 8. It also passes through (1, 4) and (2, 2), so each increase of 1 in x multiplies y by 1/2. Therefore f(x) = 8 · (1/2)ˣ.',
+    { graph: {
+      kind: 'function',
+      x_label: 'x',
+      y_label: 'y',
+      x_domain: [-2, 6],
+      y_domain: [-2, 18],
+      x_step: 1,
+      y_step: 2,
+      series: [{ label: 'y = f(x)', points: sample((x) => 8 * 0.5 ** x, -1, 6) }],
+      description: 'A coordinate plane showing a decreasing exponential curve passing through (0, 8), (1, 4), and (2, 2).',
+    } }],
 ];
 
 const PROBLEM_SOLVING_DATA: Row[] = [
@@ -172,53 +271,459 @@ const PROBLEM_SOLVING_DATA: Row[] = [
     'A store raises the price of a lamp by 40% and later discounts the new price by 30%. The final price is what percent of the original price?',
     ['70%', '98%', '102%', '110%'], 'B',
     'Multiply the factors: 1.40 × 0.70 = 0.98, so the final price is 98% of the original.'],
+  ['bank_probability_3', 'probability', 47, 61, null,
+    'The table above shows how 150 students in grades 11 and 12 usually travel to school. If a student who travels by car is selected at random, what is the probability that the student is in grade 12?',
+    ['6/25', '7/15', '18/35', '3/5'], 'D',
+    'There are 60 students who travel by car, and 36 of them are in grade 12. The probability is 36/60 = 3/5.',
+    { table: {
+      headers: ['Grade', 'Bus', 'Car', 'Walk', 'Total'],
+      rows: [
+        ['11', '42', '24', '14', '80'],
+        ['12', '28', '36', '6', '70'],
+        ['Total', '70', '60', '20', '150'],
+      ],
+    } }],
+  ['ai_statistics_2', 'statistics', 52, 56, 0.93,
+    'The table above shows the number of books read last month by each of 20 students. What is the mean number of books read per student?',
+    ['1.95', '2', '3', '7.8'], 'A',
+    'The total number of books is 0(3) + 1(5) + 2(4) + 3(6) + 4(2) = 39. Dividing by the 20 students gives 39/20 = 1.95.',
+    { table: {
+      headers: ['Books read', 'Number of students'],
+      rows: [['0', '3'], ['1', '5'], ['2', '4'], ['3', '6'], ['4', '2']],
+    } }],
+  ['bank_ratios_percentages_4', 'ratios_percentages', 42, 65, null,
+    'The table above shows the prices of tickets to a museum in 2023 and 2024. By what percent did the price of a student ticket increase from 2023 to 2024?',
+    ['6%', '20%', '25%', '125%'], 'C',
+    'The student price rose from $24 to $30, an increase of $6. Relative to the original price, 6/24 = 0.25, or 25%.',
+    { table: {
+      headers: ['Ticket type', '2023 price', '2024 price'],
+      rows: [['Adult', '$40', '$46'], ['Student', '$24', '$30'], ['Senior', '$32', '$36']],
+    } }],
+  ['ai_statistics_3', 'statistics', 57, 54, 0.94,
+    'The scatterplot shows the number of hours 10 students studied and their scores on a test, along with a line of best fit. Which is the best interpretation of the slope of the line of best fit?',
+    [
+      'The predicted score increases by 4 points for each additional hour studied.',
+      'The predicted score increases by 1 point for each additional 4 hours studied.',
+      'The predicted score increases by 50 points for each additional hour studied.',
+      'The predicted score for a student who studies 0 hours is 4 points.',
+    ], 'A',
+    'The line passes through (0, 50) and (10, 90), so its slope is (90 − 50)/10 = 4 points per hour.',
+    { graph: {
+      kind: 'scatter',
+      x_label: 'Hours studied',
+      y_label: 'Test score',
+      x_domain: [0, 11],
+      y_domain: [40, 100],
+      x_step: 1,
+      y_step: 10,
+      series: [{ points: [[1, 56], [2, 55], [3, 63], [4, 68], [5, 68], [6, 72], [7, 80], [8, 83], [9, 83], [10, 92]] }],
+      best_fit: { slope: 4, intercept: 50 },
+      description: 'A scatterplot of test score against hours studied for 10 students, with a line of best fit passing through (0, 50) and (10, 90).',
+    } }],
+  ['bank_ratios_percentages_5', 'ratios_percentages', 70, 42, null,
+    'The line graph shows the number of members of a community garden at the end of each year from 2015 through 2021. What was the average rate of change, in members per year, from the end of 2016 to the end of 2020?',
+    ['40', '50', '90', '200'], 'B',
+    'There were 160 members in 2016 and 360 in 2020. The average rate of change is (360 − 160)/(2020 − 2016) = 200/4 = 50 members per year.',
+    { graph: {
+      kind: 'line',
+      x_label: 'Year',
+      y_label: 'Members',
+      x_domain: [2014, 2022],
+      y_domain: [0, 440],
+      x_step: 1,
+      y_step: 40,
+      series: [{ points: [[2015, 120], [2016, 160], [2017, 200], [2018, 320], [2019, 280], [2020, 360], [2021, 400]] }],
+      description: 'A line graph of garden membership: 120 in 2015, 160 in 2016, 200 in 2017, 320 in 2018, 280 in 2019, 360 in 2020, and 400 in 2021.',
+    } }],
+  ['ai_statistics_4', 'statistics', 25, 82, 0.97,
+    'The bar graph shows the number of books of five genres borrowed from a library in one week. How many more fantasy books than history books were borrowed?',
+    ['25', '35', '40', '85'], 'B',
+    'The graph shows 60 fantasy books and 25 history books, so the difference is 60 − 25 = 35.',
+    { graph: {
+      kind: 'bar',
+      x_label: 'Genre',
+      y_label: 'Books borrowed',
+      y_domain: [0, 70],
+      y_step: 5,
+      bars: [
+        { label: 'Fantasy', value: 60 },
+        { label: 'Mystery', value: 45 },
+        { label: 'Science', value: 30 },
+        { label: 'History', value: 25 },
+        { label: 'Biography', value: 20 },
+      ],
+      description: 'A bar graph of books borrowed by genre: Fantasy 60, Mystery 45, Science 30, History 25, and Biography 20.',
+    } }],
 ];
+
+// The point `radius` away from `center` in the direction `deg`, so angles are drawn at their true size.
+const polar = ([x, y]: DiagramPoint, radius: number, deg: number): DiagramPoint => [
+  x + radius * Math.cos((deg * Math.PI) / 180),
+  y + radius * Math.sin((deg * Math.PI) / 180),
+];
+
+const rectangle = (length: number, width: number, unit: string): QuestionDiagram => ({
+  view: [-1, -2, length + 3, width + 1],
+  shapes: [{ type: 'polygon', points: [[0, 0], [length, 0], [length, width], [0, width]] }],
+  labels: [
+    { at: [length / 2, -1], text: `${length} ${unit}` },
+    { at: [length + 1.5, width / 2], text: `${width} ${unit}` },
+  ],
+  description: `A rectangle with length ${length} ${unit} and width ${width} ${unit}.`,
+});
+
+// No axes or numbers: placing the center to scale would answer the equation questions.
+const CIRCLE_WITH_RADIUS: QuestionDiagram = {
+  view: [-6, -6, 6, 6],
+  shapes: [
+    { type: 'circle', center: [0, 0], radius: 5 },
+    { type: 'point', at: [0, 0] },
+    { type: 'segment', from: [0, 0], to: polar([0, 0], 5, 35) },
+  ],
+  labels: [
+    { at: [-0.6, -0.6], text: 'P', italic: true },
+    { at: [1.7, 2], text: 'r', italic: true },
+  ],
+  description: 'A circle with center P and a radius labeled r.',
+};
+
+// Fixed proportions, flagged not to scale, so the unknown diameter can't be measured against the height.
+const cylinder = (height: string): QuestionDiagram => ({
+  view: [-4.5, -1.8, 7, 9],
+  shapes: [
+    { type: 'ellipse', center: [0, 7], rx: 3.5, ry: 1 },
+    { type: 'ellipse', center: [0, 0], rx: 3.5, ry: 1, dashed: true },
+    { type: 'segment', from: [-3.5, 0], to: [-3.5, 7] },
+    { type: 'segment', from: [3.5, 0], to: [3.5, 7] },
+    { type: 'segment', from: [-3.5, 7], to: [3.5, 7] },
+  ],
+  labels: [
+    { at: [0, 7.45], text: 'd', italic: true },
+    { at: [5.2, 3.5], text: height },
+  ],
+  not_to_scale: true,
+  description: `A right circular cylinder with height ${height} and base diameter d.`,
+});
 
 const GEOMETRY_TRIG: Row[] = [
   ['bank_area_volume_1', 'area_volume', 15, 90, null,
-    'A rectangle has a length of 12 centimeters and a width of 5 centimeters. What is the area, in square centimeters, of the rectangle?',
+    'What is the area, in square centimeters, of the rectangle shown?',
     ['17', '34', '60', '120'], 'C',
-    'Area = length × width = 12 × 5 = 60.'],
+    'Area = length × width = 12 × 5 = 60.',
+    { diagram: rectangle(12, 5, 'cm') }],
   ['bank_right_triangles_1', 'right_triangles', 32, 76, null,
-    'The legs of a right triangle have lengths 9 and 12. What is the length of the hypotenuse?',
+    'In the right triangle shown, what is the value of c?',
     ['15', '21', '225', '√63'], 'A',
-    'By the Pythagorean theorem, c² = 9² + 12² = 81 + 144 = 225, so c = 15.'],
+    'By the Pythagorean theorem, c² = 9² + 12² = 81 + 144 = 225, so c = 15.',
+    { diagram: {
+      view: [-2, -2, 13.5, 10],
+      shapes: [
+        { type: 'polygon', points: [[0, 0], [12, 0], [0, 9]] },
+        { type: 'right_angle', vertex: [0, 0], toward_a: [12, 0], toward_b: [0, 9] },
+      ],
+      labels: [
+        { at: [-0.9, 4.5], text: '9' },
+        { at: [6, -0.9], text: '12' },
+        { at: [6.6, 5.3], text: 'c', italic: true },
+      ],
+      description: 'A right triangle with legs of length 9 and 12 and hypotenuse c.',
+    } }],
   ['bank_circles_1', 'circles', 46, 63, null,
-    'The equation of a circle in the xy-plane is (x − 3)² + (y + 4)² = 49. What are the center and radius of the circle?',
+    'In the xy-plane, the circle shown, with center P and radius r, has the equation (x − 3)² + (y + 4)² = 49. What are the coordinates of P and the value of r?',
     ['Center (−3, 4), radius 7', 'Center (3, −4), radius 7', 'Center (3, −4), radius 49', 'Center (−3, 4), radius 49'], 'B',
-    'The form (x − h)² + (y − k)² = r² has center (h, k) and radius r. Here h = 3, k = −4, and r = √49 = 7.'],
+    'The form (x − h)² + (y − k)² = r² has center (h, k) and radius r. Here h = 3, k = −4, and r = √49 = 7.',
+    { diagram: CIRCLE_WITH_RADIUS }],
   ['bank_area_volume_2', 'area_volume', 58, 52, null,
-    'A right circular cylinder has a volume of 72π cubic inches and a height of 8 inches. What is the diameter, in inches, of its base?',
+    'The right circular cylinder shown has a volume of 72π cubic inches. What is the value of d, the diameter of its base in inches?',
     ['3', '6', '9', '18'], 'B',
-    'V = πr²h, so 72π = 8πr². Then r² = 9 and r = 3, so the diameter is 6.'],
+    'V = πr²h, so 72π = 8πr². Then r² = 9 and r = 3, so d = 6.',
+    { diagram: cylinder('8 in.') }],
   ['bank_right_triangles_2', 'right_triangles', 70, 41, null,
-    'In right triangle ABC, angle C is the right angle and sin A = 5/13. What is the value of tan B?',
+    'Right triangle ABC is shown, where angle C is the right angle and sin A = 5/13. What is the value of tan B?',
     ['5/12', '12/13', '12/5', '5/13'], 'C',
-    'Let BC = 5 and AB = 13. Then AC = √(13² − 5²) = 12. For angle B, tan B = opposite/adjacent = AC/BC = 12/5.'],
+    'Let BC = 5 and AB = 13. Then AC = √(13² − 5²) = 12. For angle B, tan B = opposite/adjacent = AC/BC = 12/5.',
+    { diagram: {
+      view: [-1.5, -1.5, 11.5, 8],
+      shapes: [
+        { type: 'polygon', points: [[0, 0], [10, 0], [0, 6.5]] },
+        { type: 'right_angle', vertex: [0, 0], toward_a: [10, 0], toward_b: [0, 6.5] },
+      ],
+      labels: [
+        { at: [10.7, -0.4], text: 'A', italic: true },
+        { at: [-0.4, 7.2], text: 'B', italic: true },
+        { at: [-0.6, -0.6], text: 'C', italic: true },
+      ],
+      not_to_scale: true,
+      description: 'Right triangle ABC with the right angle at C.',
+    } }],
   ['bank_circles_2', 'circles', 90, 25, null,
-    'x² + y² − 10x + 6y = 2\n\nThe equation above represents a circle in the xy-plane. What is the radius of the circle?',
+    'x² + y² − 10x + 6y = 2\n\nThe equation above represents the circle shown in the xy-plane. What is the value of r, the radius of the circle?',
     ['√2', '6', '√34', '36'], 'B',
-    'Complete the square: (x − 5)² + (y + 3)² = 2 + 25 + 9 = 36. The radius is √36 = 6.'],
+    'Complete the square: (x − 5)² + (y + 3)² = 2 + 25 + 9 = 36. So r = √36 = 6.',
+    { diagram: CIRCLE_WITH_RADIUS }],
   ['ai_area_volume_1', 'area_volume', 22, 84, 0.97,
-    'A rectangular garden has a length of 14 meters and a width of 6 meters. What is the area, in square meters, of the garden?',
+    'The figure shows a rectangular garden. What is the area, in square meters, of the garden?',
     ['20', '40', '84', '168'], 'C',
-    'Area = length × width = 14 × 6 = 84.'],
+    'Area = length × width = 14 × 6 = 84.',
+    { diagram: rectangle(14, 6, 'm') }],
   ['ai_right_triangles_1', 'right_triangles', 40, 68, 0.93,
-    'A right triangle has a hypotenuse of length 17 and one leg of length 8. What is the length of the other leg?',
+    'In the right triangle shown, what is the value of b?',
     ['9', '15', '√353', '25'], 'B',
-    'By the Pythagorean theorem, b² = 17² − 8² = 289 − 64 = 225, so b = 15.'],
+    'By the Pythagorean theorem, b² = 17² − 8² = 289 − 64 = 225, so b = 15.',
+    { diagram: {
+      view: [-2, -2, 16.5, 9.5],
+      shapes: [
+        { type: 'polygon', points: [[0, 0], [15, 0], [0, 8]] },
+        { type: 'right_angle', vertex: [0, 0], toward_a: [15, 0], toward_b: [0, 8] },
+      ],
+      labels: [
+        { at: [-0.9, 4], text: '8' },
+        { at: [8.1, 5.1], text: '17' },
+        { at: [7.5, -1], text: 'b', italic: true },
+      ],
+      description: 'A right triangle with one leg of length 8, the other leg b, and hypotenuse 17.',
+    } }],
   ['ai_circles_1', 'circles', 52, 57, 0.96,
-    'The equation of a circle in the xy-plane is (x + 6)² + (y − 2)² = 81. What are the center and radius of the circle?',
+    'In the xy-plane, the circle shown, with center P and radius r, has the equation (x + 6)² + (y − 2)² = 81. What are the coordinates of P and the value of r?',
     ['Center (6, −2), radius 9', 'Center (−6, 2), radius 9', 'Center (−6, 2), radius 81', 'Center (6, −2), radius 81'], 'B',
-    'Compare with (x − h)² + (y − k)² = r²: h = −6, k = 2, and r = √81 = 9.'],
+    'Compare with (x − h)² + (y − k)² = r²: h = −6, k = 2, and r = √81 = 9.',
+    { diagram: CIRCLE_WITH_RADIUS }],
   ['ai_area_volume_2', 'area_volume', 68, 43, 0.91,
-    'A cylindrical tank has a volume of 150π cubic feet and a height of 6 feet. What is the diameter, in feet, of its base?',
+    'The cylindrical tank shown has a volume of 150π cubic feet. What is the value of d, the diameter of its base in feet?',
     ['5', '10', '25', '50'], 'B',
-    'V = πr²h, so 150π = 6πr². Then r² = 25 and r = 5, so the diameter is 10.'],
+    'V = πr²h, so 150π = 6πr². Then r² = 25 and r = 5, so d = 10.',
+    { diagram: cylinder('6 ft') }],
   ['ai_right_triangles_2', 'right_triangles', 78, 34, 0.86,
-    'In right triangle DEF, angle F is the right angle and cos D = 7/25. What is the value of tan E?',
+    'Right triangle DEF is shown, where angle F is the right angle and cos D = 7/25. What is the value of tan E?',
     ['7/24', '24/7', '24/25', '7/25'], 'A',
-    'Let DF = 7 and DE = 25. Then EF = √(25² − 7²) = 24. For angle E, tan E = opposite/adjacent = DF/EF = 7/24.'],
+    'Let DF = 7 and DE = 25. Then EF = √(25² − 7²) = 24. For angle E, tan E = opposite/adjacent = DF/EF = 7/24.',
+    { diagram: {
+      view: [-1.5, -1.5, 8, 10.5],
+      shapes: [
+        { type: 'polygon', points: [[0, 0], [6.5, 0], [0, 9]] },
+        { type: 'right_angle', vertex: [0, 0], toward_a: [6.5, 0], toward_b: [0, 9] },
+      ],
+      labels: [
+        { at: [7.1, -0.4], text: 'D', italic: true },
+        { at: [-0.4, 9.7], text: 'E', italic: true },
+        { at: [-0.6, -0.6], text: 'F', italic: true },
+      ],
+      not_to_scale: true,
+      description: 'Right triangle DEF with the right angle at F.',
+    } }],
+  ['bank_lines_angles_1', 'lines_angles', 30, 78, null,
+    'In the figure shown, two lines intersect at a point. What is the value of x?',
+    ['58/3', '34', '112/3', '102'], 'B',
+    'Vertical angles are congruent, so 3x + 10 = 112. Then 3x = 102 and x = 34.',
+    { diagram: {
+      view: [-5.5, -4.5, 5.5, 4.5],
+      shapes: [
+        { type: 'segment', from: [-5, 0], to: [5, 0] },
+        { type: 'segment', from: polar([0, 0], 4.2, 112), to: polar([0, 0], 4.2, 292) },
+        { type: 'angle_mark', vertex: [0, 0], toward_a: [5, 0], toward_b: polar([0, 0], 4.2, 112) },
+        { type: 'angle_mark', vertex: [0, 0], toward_a: [-5, 0], toward_b: polar([0, 0], 4.2, 292) },
+      ],
+      labels: [
+        { at: polar([0, 0], 1.6, 56), text: '112°' },
+        { at: [-1.4, -1.5], text: '(3x + 10)°', italic: true },
+      ],
+      description: 'Two intersecting lines. One angle measures 112° and its vertical angle measures (3x + 10)°.',
+    } }],
+  ['ai_lines_angles_1', 'lines_angles', 38, 71, 0.95,
+    'In the figure shown, lines ℓ and m are parallel and are intersected by line t. What is the value of x?',
+    ['26', '64', '116', '128'], 'C',
+    'The angle corresponding to the 64° angle, where line t meets line m, also measures 64°. The x° angle and that angle form a straight line, so x = 180 − 64 = 116.',
+    { diagram: {
+      view: [-5.5, -4.5, 6, 4.8],
+      // Line t has slope tan 64°, so it meets y = ±2 at x = ±0.975.
+      shapes: [
+        { type: 'segment', from: [-5, 2], to: [5, 2] },
+        { type: 'segment', from: [-5, -2], to: [5, -2] },
+        { type: 'segment', from: [-1.85, -3.8], to: [1.85, 3.8] },
+        { type: 'angle_mark', vertex: [0.975, 2], toward_a: [5, 2], toward_b: [1.85, 3.8] },
+        { type: 'angle_mark', vertex: [-0.975, -2], toward_a: [-5, -2], toward_b: [1.85, 3.8] },
+      ],
+      labels: [
+        { at: polar([0.975, 2], 1.5, 32), text: '64°' },
+        { at: polar([-0.975, -2], 1.2, 122), text: 'x°', italic: true },
+        { at: [5.5, 2], text: 'ℓ', italic: true },
+        { at: [5.5, -2], text: 'm', italic: true },
+        { at: [2.1, 4.3], text: 't', italic: true },
+      ],
+      description: 'Two parallel lines, ℓ and m, cut by line t. A 64° angle is above ℓ to the right of t, and an x° angle is above m to the left of t.',
+    } }],
+  ['ai_lines_angles_2', 'lines_angles', 42, 67, 0.9,
+    'In the figure shown, point O lies on line AB. What is the value of x?',
+    ['32', '46', '69', '92'], 'B',
+    'The angles along one side of line AB sum to 180°: 42 + x + 2x = 180. Then 3x = 138 and x = 46.',
+    { diagram: {
+      view: [-6, -1.5, 6, 5],
+      shapes: [
+        { type: 'segment', from: [-5, 0], to: [5, 0] },
+        { type: 'segment', from: [0, 0], to: polar([0, 0], 4.5, 42) },
+        { type: 'segment', from: [0, 0], to: polar([0, 0], 4.5, 88) },
+        { type: 'point', at: [0, 0] },
+        { type: 'angle_mark', vertex: [0, 0], toward_a: [5, 0], toward_b: polar([0, 0], 4.5, 42) },
+        { type: 'angle_mark', vertex: [0, 0], toward_a: polar([0, 0], 4.5, 42), toward_b: polar([0, 0], 4.5, 88) },
+        { type: 'angle_mark', vertex: [0, 0], toward_a: polar([0, 0], 4.5, 88), toward_b: [-5, 0] },
+      ],
+      labels: [
+        { at: polar([0, 0], 2, 21), text: '42°' },
+        { at: polar([0, 0], 2, 65), text: 'x°', italic: true },
+        { at: polar([0, 0], 1.6, 134), text: '2x°', italic: true },
+        { at: [-5.5, 0], text: 'A', italic: true },
+        { at: [5.5, 0], text: 'B', italic: true },
+        { at: [0, -0.7], text: 'O', italic: true },
+      ],
+      description: 'Line AB with two rays from point O on one side, forming angles of 42°, x°, and 2x° from B to A.',
+    } }],
+  ['bank_lines_angles_2', 'lines_angles', 45, 64, null,
+    'In the figure shown, side BC of triangle ABC is extended to point D. What is the value of x?',
+    ['47', '62', '71', '165'], 'C',
+    'An exterior angle equals the sum of the two remote interior angles: 118 = 47 + x, so x = 71.',
+    { diagram: {
+      view: [-1.2, -1.5, 11.2, 8],
+      // AB = 6 sin 62° / sin 47° for BC = 6.
+      shapes: [
+        { type: 'polygon', points: [polar([0, 0], 7.244, 71), [0, 0], [6, 0]] },
+        { type: 'segment', from: [6, 0], to: [10, 0] },
+        { type: 'angle_mark', vertex: polar([0, 0], 7.244, 71), toward_a: [0, 0], toward_b: [6, 0] },
+        { type: 'angle_mark', vertex: [0, 0], toward_a: [6, 0], toward_b: polar([0, 0], 7.244, 71) },
+        { type: 'angle_mark', vertex: [6, 0], toward_a: [10, 0], toward_b: polar([0, 0], 7.244, 71) },
+      ],
+      labels: [
+        { at: [2.65, 5.25], text: '47°' },
+        { at: [1.15, 0.8], text: 'x°', italic: true },
+        { at: [7, 1.15], text: '118°' },
+        { at: [2.36, 7.45], text: 'A', italic: true },
+        { at: [-0.5, -0.6], text: 'B', italic: true },
+        { at: [6, -0.7], text: 'C', italic: true },
+        { at: [10.5, -0.5], text: 'D', italic: true },
+      ],
+      description: 'Triangle ABC with side BC extended to D. Angle A is 47°, angle B is x°, and exterior angle ACD is 118°.',
+    } }],
+  ['ai_lines_angles_3', 'lines_angles', 55, 55, 0.93,
+    'In triangle PQR shown, PQ = PR. What is the measure, in degrees, of angle P?',
+    ['33', '66', '114', '147'], 'C',
+    'Since PQ = PR, angles Q and R both measure x°. So x + x + (3x + 15) = 180, which gives x = 33. Angle P measures 3(33) + 15 = 114°.',
+    { diagram: {
+      view: [-1, -1.2, 11, 4.4],
+      // Apex height 5 tan 33° for a base of 10.
+      shapes: [
+        { type: 'polygon', points: [[0, 0], [10, 0], [5, 3.247]] },
+        { type: 'angle_mark', vertex: [5, 3.247], toward_a: [0, 0], toward_b: [10, 0] },
+        { type: 'angle_mark', vertex: [0, 0], toward_a: [10, 0], toward_b: [5, 3.247] },
+      ],
+      labels: [
+        { at: [5, 1.8], text: '(3x + 15)°', italic: true },
+        { at: [1.9, 0.55], text: 'x°', italic: true },
+        { at: [5, 3.85], text: 'P', italic: true },
+        { at: [-0.5, -0.5], text: 'Q', italic: true },
+        { at: [10.5, -0.5], text: 'R', italic: true },
+      ],
+      description: 'Triangle PQR with angle P labeled (3x + 15)° and angle Q labeled x°.',
+    } }],
+  ['bank_similar_triangles_1', 'similar_triangles', 65, 45, null,
+    'In triangle ABC shown, segment DE is parallel to side BC. What is the value of x?',
+    ['13', '27/2', '15', '18'], 'C',
+    'Since DE is parallel to BC, triangle ADE is similar to triangle ABC. AB = 6 + 4 = 10, so x/9 = 10/6 and x = 15.',
+    { diagram: {
+      view: [-1.5, -2, 16.5, 11],
+      // AB = 10 and BC = 15; D and E sit 6/10 of the way down from A.
+      shapes: [
+        { type: 'polygon', points: [polar([0, 0], 10, 70), [0, 0], [15, 0]] },
+        { type: 'segment', from: polar([0, 0], 4, 70), to: [10.368, 3.759] },
+      ],
+      labels: [
+        { at: [1.55, 6.9], text: '6' },
+        { at: [-0.15, 2.2], text: '4' },
+        { at: [5.9, 4.55], text: '9' },
+        { at: [7.5, -1], text: 'x', italic: true },
+        { at: [3.4, 10.2], text: 'A', italic: true },
+        { at: [-0.7, -0.6], text: 'B', italic: true },
+        { at: [15.7, -0.6], text: 'C', italic: true },
+        { at: [0.5, 4.1], text: 'D', italic: true },
+        { at: [11.15, 4.1], text: 'E', italic: true },
+      ],
+      description: 'Triangle ABC with segment DE joining sides AB and AC. AD is 6, DB is 4, DE is 9, and BC is x.',
+    } }],
+  ['ai_circles_2', 'circles', 72, 39, 0.88,
+    'The circle shown has center O. What is the area of the unshaded region of the circle?',
+    ['4π', '18π', '63π', '81π'], 'C',
+    'The unshaded sector has a central angle of 360° − 80° = 280°. Its area is (280/360) · π(9)² = 63π.',
+    { diagram: {
+      view: [-10, -10, 10, 10],
+      shapes: [
+        { type: 'arc', center: [0, 0], radius: 9, start_deg: 20, end_deg: 100, sector: true, shaded: true },
+        { type: 'circle', center: [0, 0], radius: 9 },
+        { type: 'point', at: [0, 0] },
+        { type: 'angle_mark', vertex: [0, 0], toward_a: polar([0, 0], 9, 20), toward_b: polar([0, 0], 9, 100) },
+      ],
+      labels: [
+        { at: polar([0, 0], 3.8, 60), text: '80°' },
+        { at: [4.8, 0.7], text: '9' },
+        { at: [-0.9, -0.9], text: 'O', italic: true },
+      ],
+      description: 'A circle with center O and radius 9, with a shaded sector whose central angle is 80°.',
+    } }],
+  ['bank_right_triangles_3', 'right_triangles', 50, 59, null,
+    'In the right triangle shown, what is the value of cos θ?',
+    ['20/29', '20/21', '21/29', '21/20'], 'C',
+    'The leg adjacent to θ is √(29² − 20²) = √441 = 21. So cos θ = adjacent/hypotenuse = 21/29.',
+    { diagram: {
+      view: [-2, -2, 24, 22],
+      shapes: [
+        { type: 'polygon', points: [[0, 0], [21, 0], [21, 20]] },
+        { type: 'right_angle', vertex: [21, 0], toward_a: [0, 0], toward_b: [21, 20] },
+        { type: 'angle_mark', vertex: [0, 0], toward_a: [21, 0], toward_b: [21, 20] },
+      ],
+      labels: [
+        { at: [9.2, 11.4], text: '29' },
+        { at: [22.6, 10], text: '20' },
+        { at: polar([0, 0], 5.5, 22), text: 'θ', italic: true },
+      ],
+      description: 'A right triangle with hypotenuse 29, a leg of length 20 opposite angle θ, and the other leg adjacent to θ.',
+    } }],
+  ['ai_area_volume_3', 'area_volume', 85, 28, 0.86,
+    'The figure shown consists of a rectangle and a semicircle whose diameter is a side of the rectangle. The total area of the figure is 216 + 18π square units. What is the value of r?',
+    ['3', '6', '12', '18'], 'B',
+    'The rectangle has area (3r)(2r) = 6r², and the semicircle has radius r and area πr²/2. So r²(6 + π/2) = 216 + 18π = 36(6 + π/2). Then r² = 36 and r = 6.',
+    { diagram: {
+      view: [-3, -3, 25.5, 13.5],
+      shapes: [
+        { type: 'segment', from: [0, 0], to: [18, 0] },
+        { type: 'segment', from: [0, 0], to: [0, 12] },
+        { type: 'segment', from: [0, 12], to: [18, 12] },
+        { type: 'segment', from: [18, 0], to: [18, 12], dashed: true },
+        { type: 'arc', center: [18, 6], radius: 6, start_deg: -90, end_deg: 90 },
+      ],
+      labels: [
+        { at: [9, -1.5], text: '3r', italic: true },
+        { at: [-1.6, 6], text: '2r', italic: true },
+      ],
+      description: 'A rectangle with length 3r and width 2r, with a semicircle attached along one side of width 2r.',
+    } }],
+  ['bank_area_volume_3', 'area_volume', 34, 74, null,
+    'What is the volume, in cubic centimeters, of the right rectangular prism shown?',
+    ['18', '101', '180', '202'], 'C',
+    'Volume = length × width × height = 9 × 4 × 5 = 180.',
+    { diagram: {
+      view: [-2.5, -1.8, 13, 7.5],
+      shapes: [
+        { type: 'polygon', points: [[0, 0], [9, 0], [9, 5], [0, 5]] },
+        { type: 'polygon', points: [[0, 5], [9, 5], [11.4, 6.8], [2.4, 6.8]] },
+        { type: 'polygon', points: [[9, 0], [11.4, 1.8], [11.4, 6.8], [9, 5]] },
+        { type: 'segment', from: [0, 0], to: [2.4, 1.8], dashed: true },
+        { type: 'segment', from: [2.4, 1.8], to: [11.4, 1.8], dashed: true },
+        { type: 'segment', from: [2.4, 1.8], to: [2.4, 6.8], dashed: true },
+      ],
+      labels: [
+        { at: [4.5, -0.9], text: '9 cm' },
+        { at: [-1.3, 2.5], text: '5 cm' },
+        { at: [11.3, 0.4], text: '4 cm' },
+      ],
+      description: 'A right rectangular prism with length 9 cm, width 4 cm, and height 5 cm.',
+    } }],
 ];
 
 // Original SAT-style questions for demo mode. Bank items stand in for real questions;
@@ -228,4 +733,4 @@ export const QUESTION_POOL: SATQuestion[] = [
   ...toQuestions('advanced_math', ADVANCED_MATH),
   ...toQuestions('problem_solving_data', PROBLEM_SOLVING_DATA),
   ...toQuestions('geometry_trig', GEOMETRY_TRIG),
-];
+].map((q) => ({ ...q, verification: SPECS[q.id] ?? null }));

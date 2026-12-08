@@ -8,6 +8,6 @@ import { useChatStore } from '@/lib/stores/chatStore';
 export function useGenerate() {
   return useMutation({
     mutationFn: (req: GenerateRequest) =>
-      generateQuestions(req, (stage) => useChatStore.getState().setStage(stage)),
+      generateQuestions(req, (stage, detail) => useChatStore.getState().setStage(stage, detail)),
   });
 }

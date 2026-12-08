@@ -1,0 +1,732 @@
+{
+  "bank_exponential_functions_1": {
+    "symbols": [
+      {
+        "name": "y"
+      }
+    ],
+    "unknowns": [
+      "y"
+    ],
+    "given": [
+      {
+        "expr": "Eq(y, 3*2**4)",
+        "label": "f(x) = 3 · 2ˣ evaluated at x = 4"
+      }
+    ],
+    "target": "y",
+    "steps": [
+      {
+        "text": "f(4) = 3 · 2⁴",
+        "expr": "Eq(y, 3*2**4)"
+      },
+      {
+        "text": "3 · 2⁴ = 3 · 16",
+        "expr": "Eq(3*2**4, 3*16)"
+      },
+      {
+        "text": "f(4) = 48",
+        "expr": "Eq(y, 48)"
+      }
+    ],
+    "answer": "48",
+    "choices": {
+      "A": "24",
+      "B": "48",
+      "C": "1296",
+      "D": "19"
+    },
+    "correct_answer": "B"
+  },
+  "bank_quadratics_1": {
+    "symbols": [
+      {
+        "name": "x"
+      }
+    ],
+    "unknowns": [
+      "x"
+    ],
+    "given": [
+      {
+        "expr": "Eq((x - 4)*(x + 7), 0)",
+        "label": "Equation in the question"
+      }
+    ],
+    "target": "x",
+    "target_mode": "set",
+    "steps": [
+      {
+        "text": "(x − 4)(x + 7) = 0",
+        "expr": "Eq((x - 4)*(x + 7), 0)"
+      },
+      {
+        "text": "x − 4 = 0 gives x = 4, and x + 7 = 0 gives x = −7",
+        "expr": "Eq(SOLUTIONS, FiniteSet(4, -7))"
+      }
+    ],
+    "answer": "FiniteSet(4, -7)",
+    "choices": {
+      "A": "Eq(SOLUTIONS, FiniteSet(-4, 7))",
+      "B": "Eq(SOLUTIONS, FiniteSet(4, -7))",
+      "C": "Eq(SOLUTIONS, FiniteSet(4, 7))",
+      "D": "Eq(SOLUTIONS, FiniteSet(-4, -7))"
+    },
+    "correct_answer": "B"
+  },
+  "bank_polynomials_1": {
+    "symbols": [
+      {
+        "name": "x"
+      }
+    ],
+    "unknowns": [],
+    "given": [],
+    "target": "(3*x**2 + 5*x - 2) - (x**2 - 4*x + 7)",
+    "steps": [
+      {
+        "text": "Distribute the minus sign: 3x² + 5x − 2 − x² + 4x − 7",
+        "expr": "Eq((3*x**2 + 5*x - 2) - (x**2 - 4*x + 7), 3*x**2 + 5*x - 2 - x**2 + 4*x - 7)"
+      },
+      {
+        "text": "= 2x² + 9x − 9",
+        "expr": "Eq(3*x**2 + 5*x - 2 - x**2 + 4*x - 7, 2*x**2 + 9*x - 9)"
+      }
+    ],
+    "answer": "2*x**2 + 9*x - 9",
+    "choices": {
+      "A": "2*x**2 + x + 5",
+      "B": "2*x**2 + 9*x - 9",
+      "C": "4*x**2 + x + 5",
+      "D": "2*x**2 + 9*x + 5"
+    },
+    "correct_answer": "B"
+  },
+  "bank_quadratics_2": {
+    "symbols": [
+      {
+        "name": "x"
+      },
+      {
+        "name": "h"
+      },
+      {
+        "name": "m"
+      }
+    ],
+    "unknowns": [
+      "h",
+      "m"
+    ],
+    "given": [
+      {
+        "expr": "Eq(2*h - 8, 0)",
+        "label": "Vertex of a parabola is at x = −b/(2a)"
+      },
+      {
+        "expr": "Eq(m, h**2 - 8*h + 21)",
+        "label": "An upward parabola's minimum is its value at the vertex"
+      }
+    ],
+    "target": "m",
+    "steps": [
+      {
+        "text": "Complete the square: f(x) = (x − 4)² + 5",
+        "expr": "Eq(x**2 - 8*x + 21, (x - 4)**2 + 5)"
+      },
+      {
+        "text": "The minimum value is 5",
+        "expr": "Eq(m, 5)"
+      },
+      {
+        "text": "It is reached at x = 4",
+        "expr": "Eq(h, 4)"
+      }
+    ],
+    "answer": "5",
+    "choices": {
+      "A": "4",
+      "B": "5",
+      "C": "21",
+      "D": "-11"
+    },
+    "correct_answer": "B"
+  },
+  "bank_exponential_functions_2": {
+    "symbols": [
+      {
+        "name": "A",
+        "assumptions": [
+          "positive"
+        ]
+      },
+      {
+        "name": "b",
+        "assumptions": [
+          "positive"
+        ]
+      },
+      {
+        "name": "t",
+        "assumptions": [
+          "nonnegative"
+        ]
+      }
+    ],
+    "unknowns": [
+      "A",
+      "b"
+    ],
+    "given": [
+      {
+        "expr": "Eq(A, 500)",
+        "label": "Exponential model P(t) = A·bᵗ starts at P(0) = 500"
+      },
+      {
+        "expr": "Eq(A*b**3, 2*A)",
+        "label": "Doubles every 3 hours: P(3) = 2·P(0)"
+      }
+    ],
+    "target": "A*b**t",
+    "steps": [
+      {
+        "text": "The initial value is 500",
+        "expr": "Eq(A, 500)"
+      },
+      {
+        "text": "The growth factor is 2 for each 3-hour period",
+        "expr": "Eq(b**3, 2)"
+      },
+      {
+        "text": "In t hours there are t/3 periods, so P(t) = 500 · 2^(t/3)",
+        "expr": "Eq(A*b**t, 500*2**(t/3))"
+      }
+    ],
+    "answer": "500*2**(t/3)",
+    "choices": {
+      "A": "500*2**(3*t)",
+      "B": "500*2**(t/3)",
+      "C": "500*3**(t/2)",
+      "D": "1000**(t/3)"
+    },
+    "correct_answer": "B"
+  },
+  "bank_polynomials_2": {
+    "symbols": [
+      {
+        "name": "k"
+      }
+    ],
+    "unknowns": [
+      "k"
+    ],
+    "given": [
+      {
+        "expr": "Eq(3**3 + k*3**2 - 4*3 + 12, 0)",
+        "label": "Factor theorem: x − 3 is a factor, so p(3) = 0"
+      }
+    ],
+    "target": "k",
+    "steps": [
+      {
+        "text": "27 + 9k − 12 + 12 = 0",
+        "expr": "Eq(27 + 9*k - 12 + 12, 0)"
+      },
+      {
+        "text": "9k = −27",
+        "expr": "Eq(9*k, -27)"
+      },
+      {
+        "text": "k = −3",
+        "expr": "Eq(k, -3)"
+      }
+    ],
+    "answer": "-3",
+    "choices": {
+      "A": "-3",
+      "B": "Rational(1, 3)",
+      "C": "3",
+      "D": "9"
+    },
+    "correct_answer": "A"
+  },
+  "bank_quadratics_3": {
+    "symbols": [
+      {
+        "name": "b",
+        "assumptions": [
+          "positive"
+        ]
+      }
+    ],
+    "unknowns": [
+      "b"
+    ],
+    "given": [
+      {
+        "expr": "Eq((-b)**2 - 4*2*18, 0)",
+        "label": "Exactly one real solution: the discriminant is zero"
+      }
+    ],
+    "target": "b",
+    "steps": [
+      {
+        "text": "b² − 4(2)(18) = 0",
+        "expr": "Eq(b**2 - 4*2*18, 0)"
+      },
+      {
+        "text": "b² = 144",
+        "expr": "Eq(b**2, 144)"
+      },
+      {
+        "text": "Since b > 0, b = 12",
+        "expr": "Eq(b, 12)"
+      }
+    ],
+    "answer": "12",
+    "choices": {
+      "A": "6",
+      "B": "12",
+      "C": "36",
+      "D": "144"
+    },
+    "correct_answer": "B"
+  },
+  "ai_exponential_functions_1": {
+    "symbols": [
+      {
+        "name": "y"
+      }
+    ],
+    "unknowns": [
+      "y"
+    ],
+    "given": [
+      {
+        "expr": "Eq(y, 5*3**3)",
+        "label": "g(x) = 5 · 3ˣ evaluated at x = 3"
+      }
+    ],
+    "target": "y",
+    "steps": [
+      {
+        "text": "g(3) = 5 · 3³",
+        "expr": "Eq(y, 5*3**3)"
+      },
+      {
+        "text": "5 · 3³ = 5 · 27",
+        "expr": "Eq(5*3**3, 5*27)"
+      },
+      {
+        "text": "g(3) = 135",
+        "expr": "Eq(y, 135)"
+      }
+    ],
+    "answer": "135",
+    "choices": {
+      "A": "45",
+      "B": "135",
+      "C": "3375",
+      "D": "32"
+    },
+    "correct_answer": "B"
+  },
+  "ai_quadratics_1": {
+    "symbols": [
+      {
+        "name": "r"
+      },
+      {
+        "name": "s"
+      }
+    ],
+    "unknowns": [
+      "r",
+      "s"
+    ],
+    "given": [
+      {
+        "expr": "Eq((r + 3)*(r - 9), 0)",
+        "label": "r solves (x + 3)(x − 9) = 0"
+      },
+      {
+        "expr": "Eq((s + 3)*(s - 9), 0)",
+        "label": "s solves (x + 3)(x − 9) = 0"
+      },
+      {
+        "expr": "Lt(r, s)",
+        "label": "r and s are the two different solutions"
+      }
+    ],
+    "target": "r + s",
+    "steps": [
+      {
+        "text": "x = −3 is a solution",
+        "expr": "Eq(r, -3)"
+      },
+      {
+        "text": "x = 9 is a solution",
+        "expr": "Eq(s, 9)"
+      },
+      {
+        "text": "Their sum is −3 + 9 = 6",
+        "expr": "Eq(r + s, 6)"
+      }
+    ],
+    "answer": "6",
+    "choices": {
+      "A": "-27",
+      "B": "-6",
+      "C": "6",
+      "D": "12"
+    },
+    "correct_answer": "C"
+  },
+  "ai_quadratics_2": {
+    "symbols": [
+      {
+        "name": "x"
+      },
+      {
+        "name": "h"
+      },
+      {
+        "name": "m"
+      }
+    ],
+    "unknowns": [
+      "h",
+      "m"
+    ],
+    "given": [
+      {
+        "expr": "Eq(-2*h + 10, 0)",
+        "label": "Vertex of a parabola is at x = −b/(2a)"
+      },
+      {
+        "expr": "Eq(m, -h**2 + 10*h - 16)",
+        "label": "A downward parabola's maximum is its value at the vertex"
+      }
+    ],
+    "target": "m",
+    "steps": [
+      {
+        "text": "Complete the square: g(x) = −(x − 5)² + 9",
+        "expr": "Eq(-x**2 + 10*x - 16, -(x - 5)**2 + 9)"
+      },
+      {
+        "text": "The maximum value is 9",
+        "expr": "Eq(m, 9)"
+      },
+      {
+        "text": "It is reached at x = 5",
+        "expr": "Eq(h, 5)"
+      }
+    ],
+    "answer": "9",
+    "choices": {
+      "A": "5",
+      "B": "9",
+      "C": "-16",
+      "D": "59"
+    },
+    "correct_answer": "B"
+  },
+  "ai_exponential_functions_2": {
+    "symbols": [
+      {
+        "name": "A",
+        "assumptions": [
+          "positive"
+        ]
+      },
+      {
+        "name": "b",
+        "assumptions": [
+          "positive"
+        ]
+      },
+      {
+        "name": "t",
+        "assumptions": [
+          "nonnegative"
+        ]
+      }
+    ],
+    "unknowns": [
+      "A",
+      "b"
+    ],
+    "given": [
+      {
+        "expr": "Eq(A, 800)",
+        "label": "Exponential model M(t) = A·bᵗ starts at M(0) = 800"
+      },
+      {
+        "expr": "Eq(A*b**5, A/2)",
+        "label": "Halved every 5 days: M(5) = M(0)/2"
+      }
+    ],
+    "target": "A*b**t",
+    "steps": [
+      {
+        "text": "The initial mass is 800",
+        "expr": "Eq(A, 800)"
+      },
+      {
+        "text": "It is multiplied by 1/2 every 5 days",
+        "expr": "Eq(b**5, Rational(1, 2))"
+      },
+      {
+        "text": "In t days there are t/5 periods, so M(t) = 800 · (1/2)^(t/5)",
+        "expr": "Eq(A*b**t, 800*Rational(1, 2)**(t/5))"
+      }
+    ],
+    "answer": "800*Rational(1, 2)**(t/5)",
+    "choices": {
+      "A": "800*Rational(1, 2)**(5*t)",
+      "B": "800*Rational(1, 2)**(t/5)",
+      "C": "800*Rational(1, 5)**(t/2)",
+      "D": "400**(t/5)"
+    },
+    "correct_answer": "B"
+  },
+  "ai_polynomials_1": {
+    "symbols": [
+      {
+        "name": "k"
+      }
+    ],
+    "unknowns": [
+      "k"
+    ],
+    "given": [
+      {
+        "expr": "Eq(2*2**3 - 5*2**2 + k*2 + 6, 0)",
+        "label": "Factor theorem: x − 2 is a factor, so q(2) = 0"
+      }
+    ],
+    "target": "k",
+    "steps": [
+      {
+        "text": "16 − 20 + 2k + 6 = 0",
+        "expr": "Eq(16 - 20 + 2*k + 6, 0)"
+      },
+      {
+        "text": "2k = −2",
+        "expr": "Eq(2*k, -2)"
+      },
+      {
+        "text": "k = −1",
+        "expr": "Eq(k, -1)"
+      }
+    ],
+    "answer": "-1",
+    "choices": {
+      "A": "-15",
+      "B": "-2",
+      "C": "-1",
+      "D": "1"
+    },
+    "correct_answer": "C"
+  },
+  "ai_exponential_functions_3": {
+    "symbols": [
+      {
+        "name": "A",
+        "assumptions": [
+          "positive"
+        ]
+      },
+      {
+        "name": "r",
+        "assumptions": [
+          "positive"
+        ]
+      }
+    ],
+    "unknowns": [
+      "A",
+      "r"
+    ],
+    "given": [
+      {
+        "expr": "Eq(A, 64)",
+        "label": "Table: g(0) = 64"
+      },
+      {
+        "expr": "Eq(A*r, 96)",
+        "label": "Table: g(1) = 96"
+      },
+      {
+        "expr": "Eq(A*r**2, 144)",
+        "label": "Table: g(2) = 144"
+      },
+      {
+        "expr": "Eq(A*r**3, 216)",
+        "label": "Table: g(3) = 216"
+      }
+    ],
+    "target": "A*r**5",
+    "steps": [
+      {
+        "text": "Each increase of 1 in x multiplies g(x) by 96/64 = 1.5",
+        "expr": "Eq(r, Rational(96, 64))"
+      },
+      {
+        "text": "96/64 = 1.5",
+        "expr": "Eq(Rational(96, 64), 1.5)"
+      },
+      {
+        "text": "g(4) = 216 · 1.5 = 324",
+        "expr": "Eq(A*r**4, 216*1.5)"
+      },
+      {
+        "text": "216 · 1.5 = 324",
+        "expr": "Eq(216*1.5, 324)"
+      },
+      {
+        "text": "g(5) = 324 · 1.5 = 486",
+        "expr": "Eq(A*r**5, 324*1.5)"
+      },
+      {
+        "text": "g(5) = 486",
+        "expr": "Eq(A*r**5, 486)"
+      }
+    ],
+    "answer": "486",
+    "choices": {
+      "A": "324",
+      "B": "360",
+      "C": "486",
+      "D": "729"
+    },
+    "correct_answer": "C"
+  },
+  "ai_quadratics_3": {
+    "symbols": [
+      {
+        "name": "a"
+      },
+      {
+        "name": "b"
+      },
+      {
+        "name": "c"
+      },
+      {
+        "name": "x"
+      }
+    ],
+    "unknowns": [
+      "a",
+      "b",
+      "c"
+    ],
+    "given": [
+      {
+        "expr": "Eq(-b/(2*a), 3)",
+        "label": "Graph: the vertex has x-coordinate 3"
+      },
+      {
+        "expr": "Eq(9*a + 3*b + c, -8)",
+        "label": "Graph: the vertex is (3, −8)"
+      },
+      {
+        "expr": "Eq(a + b + c, 0)",
+        "label": "Graph: the parabola passes through (1, 0)"
+      }
+    ],
+    "target": "b",
+    "steps": [
+      {
+        "text": "f(x) = a(x − 3)² − 8",
+        "expr": "Eq(a*x**2 + b*x + c, a*(x - 3)**2 - 8)"
+      },
+      {
+        "text": "0 = 4a − 8",
+        "expr": "Eq(0, 4*a - 8)"
+      },
+      {
+        "text": "a = 2",
+        "expr": "Eq(a, 2)"
+      },
+      {
+        "text": "2(x − 3)² − 8 = 2x² − 12x + 10",
+        "expr": "Eq(2*(x - 3)**2 - 8, 2*x**2 - 12*x + 10)"
+      },
+      {
+        "text": "b = −12",
+        "expr": "Eq(b, -12)"
+      }
+    ],
+    "answer": "-12",
+    "choices": {
+      "A": "-12",
+      "B": "-6",
+      "C": "10",
+      "D": "12"
+    },
+    "correct_answer": "A"
+  },
+  "bank_exponential_functions_3": {
+    "symbols": [
+      {
+        "name": "A",
+        "assumptions": [
+          "positive"
+        ]
+      },
+      {
+        "name": "r",
+        "assumptions": [
+          "positive"
+        ]
+      },
+      {
+        "name": "x"
+      }
+    ],
+    "unknowns": [
+      "A",
+      "r"
+    ],
+    "given": [
+      {
+        "expr": "Eq(A, 8)",
+        "label": "Graph: passes through (0, 8)"
+      },
+      {
+        "expr": "Eq(A*r, 4)",
+        "label": "Graph: passes through (1, 4)"
+      },
+      {
+        "expr": "Eq(A*r**2, 2)",
+        "label": "Graph: passes through (2, 2)"
+      }
+    ],
+    "target": "A*r**x",
+    "steps": [
+      {
+        "text": "The initial value is 8",
+        "expr": "Eq(A, 8)"
+      },
+      {
+        "text": "Each increase of 1 in x multiplies y by 1/2",
+        "expr": "Eq(r, Rational(1, 2))"
+      },
+      {
+        "text": "f(x) = 8 · (1/2)ˣ",
+        "expr": "Eq(A*r**x, 8*Rational(1, 2)**x)"
+      }
+    ],
+    "answer": "8*Rational(1, 2)**x",
+    "choices": {
+      "A": "8 - 4*x",
+      "B": "8*2**x",
+      "C": "Rational(1, 2)*8**x",
+      "D": "8*Rational(1, 2)**x"
+    },
+    "correct_answer": "D"
+  }
+}

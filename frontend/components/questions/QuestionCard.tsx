@@ -4,6 +4,11 @@ import type { SATQuestion } from '@/lib/api/types';
 import { DifficultyBadge } from './DifficultyBadge';
 import { StyleMatchScore } from './StyleMatchScore';
 import { SourceBadge } from './SourceBadge';
+import { QuestionTable } from './QuestionTable';
+import { QuestionGraph } from './QuestionGraph';
+import { QuestionDiagram } from './QuestionDiagram';
+import { VerificationBadge } from '@/components/verify/VerificationBadge';
+import { VerificationTrace } from '@/components/verify/VerificationTrace';
 
 interface QuestionCardProps {
   question: SATQuestion;
@@ -16,19 +21,49 @@ export function QuestionCard({ question, index }: QuestionCardProps) {
       <CardHeader>
         <div className="flex justify-between items-start">
           <div className="flex-1">
-            <div className="flex items-center gap-2 mb-2">
+            <div className="flex flex-wrap items-center gap-2 mb-2">
               <span className="text-sm font-semibold text-gray-500">
                 Question {index + 1}
               </span>
               <SourceBadge isReal={question.is_real} />
               <Badge variant="outline">{question.category.replace(/_/g, ' ')}</Badge>
+              <VerificationBadge question={question} />
             </div>
-            <CardTitle className="text-lg">{question.question}</CardTitle>
+            {/* Figures go above the text, as on the SAT; questions refer to "the table above". */}
+            {question.table && (
+              <div className="mb-4">
+                <QuestionTable table={question.table} />
+              </div>
+            )}
+            {question.graph && (
+              <div className="mb-4" data-figure-for={question.id}>
+                <QuestionGraph graph={question.graph} />
+              </div>
+            )}
+            {question.diagram && (
+              <div className="mb-4" data-figure-for={question.id}>
+                <QuestionDiagram diagram={question.diagram} />
+              </div>
+            )}
+            {!question.graph && !question.diagram && question.visual && (
+              <div className="mb-4 rounded-lg bg-blue-50 p-3 text-sm text-gray-700">
+                <p className="font-semibold text-gray-900">Visual context</p>
+                <p>{question.visual}</p>
+              </div>
+            )}
+            {/* pre-line keeps the line breaks that put equations and systems on their own lines. */}
+            <CardTitle className="text-lg whitespace-pre-line">{question.question}</CardTitle>
           </div>
         </div>
       </CardHeader>
 
       <CardContent>
+        {question.equation && (
+          <div className="mb-4 overflow-x-auto rounded-lg bg-gray-100 p-3 text-center font-mono text-lg">
+            {question.equation}
+          </div>
+        )}
+
         {/* Answer Choices */}
         <div className="space-y-2 mb-4">
           {Object.entries(question.choices).map(([key, value]) => (
@@ -82,6 +117,8 @@ export function QuestionCard({ question, index }: QuestionCardProps) {
             {question.explanation}
           </p>
         </details>
+
+        <VerificationTrace question={question} />
       </CardContent>
     </Card>
   );

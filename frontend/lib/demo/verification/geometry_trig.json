@@ -1,0 +1,1184 @@
+{
+  "bank_area_volume_1": {
+    "symbols": [
+      {
+        "name": "L",
+        "assumptions": [
+          "positive"
+        ]
+      },
+      {
+        "name": "W",
+        "assumptions": [
+          "positive"
+        ]
+      },
+      {
+        "name": "A",
+        "assumptions": [
+          "positive"
+        ]
+      }
+    ],
+    "unknowns": [
+      "L",
+      "W",
+      "A"
+    ],
+    "given": [
+      {
+        "expr": "Eq(L, 12)",
+        "label": "Length in the figure"
+      },
+      {
+        "expr": "Eq(W, 5)",
+        "label": "Width in the figure"
+      },
+      {
+        "expr": "Eq(A, L*W)",
+        "label": "Area of a rectangle"
+      }
+    ],
+    "target": "A",
+    "steps": [
+      {
+        "text": "Area = length × width = 12 × 5",
+        "expr": "Eq(A, 12*5)"
+      },
+      {
+        "text": "12 × 5 = 60",
+        "expr": "Eq(A, 60)"
+      }
+    ],
+    "answer": "60",
+    "choices": {
+      "A": "17",
+      "B": "34",
+      "C": "60",
+      "D": "120"
+    },
+    "correct_answer": "C"
+  },
+  "bank_right_triangles_1": {
+    "symbols": [
+      {
+        "name": "c",
+        "assumptions": [
+          "positive"
+        ]
+      }
+    ],
+    "unknowns": [
+      "c"
+    ],
+    "given": [
+      {
+        "expr": "Eq(c**2, 9**2 + 12**2)",
+        "label": "Pythagorean theorem"
+      }
+    ],
+    "target": "c",
+    "steps": [
+      {
+        "text": "c² = 9² + 12² = 81 + 144",
+        "expr": "Eq(c**2, 81 + 144)"
+      },
+      {
+        "text": "c² = 225",
+        "expr": "Eq(c**2, 225)"
+      },
+      {
+        "text": "c = 15",
+        "expr": "Eq(c, 15)"
+      }
+    ],
+    "answer": "15",
+    "choices": {
+      "A": "15",
+      "B": "21",
+      "C": "225",
+      "D": "sqrt(63)"
+    },
+    "correct_answer": "A"
+  },
+  "bank_circles_1": {
+    "symbols": [
+      {
+        "name": "h"
+      },
+      {
+        "name": "k"
+      },
+      {
+        "name": "r",
+        "assumptions": [
+          "positive"
+        ]
+      },
+      {
+        "name": "x"
+      },
+      {
+        "name": "y"
+      }
+    ],
+    "unknowns": [
+      "h",
+      "k",
+      "r"
+    ],
+    "given": [
+      {
+        "expr": "Eq(-2*h, -6)",
+        "label": "x-terms match the standard circle form"
+      },
+      {
+        "expr": "Eq(-2*k, 8)",
+        "label": "y-terms match the standard circle form"
+      },
+      {
+        "expr": "Eq(h**2 + k**2 - r**2, 3**2 + (-4)**2 - 49)",
+        "label": "Constant terms match the standard circle form"
+      }
+    ],
+    "target": "Tuple(h, k, r)",
+    "steps": [
+      {
+        "text": "(x − h)² + (y − k)² = r² has center (h, k) and radius r, matching (x − 3)² + (y + 4)² = 49",
+        "expr": "Eq((x - h)**2 + (y - k)**2 - r**2, (x - 3)**2 + (y + 4)**2 - 49)"
+      },
+      {
+        "text": "h = 3",
+        "expr": "Eq(h, 3)"
+      },
+      {
+        "text": "k = −4",
+        "expr": "Eq(k, -4)"
+      },
+      {
+        "text": "r = √49 = 7",
+        "expr": "Eq(r, sqrt(49))"
+      }
+    ],
+    "answer": "Tuple(3, -4, 7)",
+    "choices": {
+      "A": "Tuple(-3, 4, 7)",
+      "B": "Tuple(3, -4, 7)",
+      "C": "Tuple(3, -4, 49)",
+      "D": "Tuple(-3, 4, 49)"
+    },
+    "correct_answer": "B"
+  },
+  "bank_area_volume_2": {
+    "symbols": [
+      {
+        "name": "r",
+        "assumptions": [
+          "positive"
+        ]
+      },
+      {
+        "name": "d",
+        "assumptions": [
+          "positive"
+        ]
+      }
+    ],
+    "unknowns": [
+      "r",
+      "d"
+    ],
+    "given": [
+      {
+        "expr": "Eq(pi*r**2*8, 72*pi)",
+        "label": "Volume of a cylinder, V = πr²h"
+      },
+      {
+        "expr": "Eq(d, 2*r)",
+        "label": "Diameter is twice the radius"
+      }
+    ],
+    "target": "d",
+    "steps": [
+      {
+        "text": "72π = 8πr²",
+        "expr": "Eq(72*pi, 8*pi*r**2)"
+      },
+      {
+        "text": "r² = 9",
+        "expr": "Eq(r**2, 9)"
+      },
+      {
+        "text": "r = 3",
+        "expr": "Eq(r, 3)"
+      },
+      {
+        "text": "d = 6",
+        "expr": "Eq(d, 6)"
+      }
+    ],
+    "answer": "6",
+    "choices": {
+      "A": "3",
+      "B": "6",
+      "C": "9",
+      "D": "18"
+    },
+    "correct_answer": "B"
+  },
+  "bank_right_triangles_2": {
+    "symbols": [
+      {
+        "name": "BC",
+        "assumptions": [
+          "positive"
+        ]
+      },
+      {
+        "name": "AB",
+        "assumptions": [
+          "positive"
+        ]
+      },
+      {
+        "name": "AC",
+        "assumptions": [
+          "positive"
+        ]
+      },
+      {
+        "name": "tanB",
+        "assumptions": [
+          "positive"
+        ]
+      }
+    ],
+    "unknowns": [
+      "BC",
+      "AB",
+      "AC",
+      "tanB"
+    ],
+    "given": [
+      {
+        "expr": "Eq(BC/AB, Rational(5, 13))",
+        "label": "sin A = opposite/hypotenuse = 5/13"
+      },
+      {
+        "expr": "Eq(AB, 13)",
+        "label": "Choose AB = 13 (ratios do not depend on scale)"
+      },
+      {
+        "expr": "Eq(AC**2 + BC**2, AB**2)",
+        "label": "Pythagorean theorem"
+      },
+      {
+        "expr": "Eq(tanB, AC/BC)",
+        "label": "Tangent = opposite/adjacent"
+      }
+    ],
+    "target": "tanB",
+    "steps": [
+      {
+        "text": "Let BC = 5 and AB = 13",
+        "expr": "Eq(Tuple(BC, AB), Tuple(5, 13))"
+      },
+      {
+        "text": "AC = √(13² − 5²) = 12",
+        "expr": "Eq(AC, sqrt(13**2 - 5**2))"
+      },
+      {
+        "text": "AC = 12",
+        "expr": "Eq(AC, 12)"
+      },
+      {
+        "text": "tan B = AC/BC = 12/5",
+        "expr": "Eq(tanB, Rational(12, 5))"
+      }
+    ],
+    "answer": "Rational(12, 5)",
+    "choices": {
+      "A": "Rational(5, 12)",
+      "B": "Rational(12, 13)",
+      "C": "Rational(12, 5)",
+      "D": "Rational(5, 13)"
+    },
+    "correct_answer": "C"
+  },
+  "bank_circles_2": {
+    "symbols": [
+      {
+        "name": "h"
+      },
+      {
+        "name": "k"
+      },
+      {
+        "name": "r",
+        "assumptions": [
+          "positive"
+        ]
+      },
+      {
+        "name": "x"
+      },
+      {
+        "name": "y"
+      }
+    ],
+    "unknowns": [
+      "h",
+      "k",
+      "r"
+    ],
+    "given": [
+      {
+        "expr": "Eq(-2*h, -10)",
+        "label": "x-terms match the standard circle form"
+      },
+      {
+        "expr": "Eq(-2*k, 6)",
+        "label": "y-terms match the standard circle form"
+      },
+      {
+        "expr": "Eq(h**2 + k**2 - r**2, -2)",
+        "label": "Constant terms match the standard circle form"
+      }
+    ],
+    "target": "r",
+    "steps": [
+      {
+        "text": "Completing the square: x² + y² − 10x + 6y − 2 = (x − 5)² + (y + 3)² − (2 + 25 + 9)",
+        "expr": "Eq(x**2 + y**2 - 10*x + 6*y - 2, (x - 5)**2 + (y + 3)**2 - (2 + 25 + 9))"
+      },
+      {
+        "text": "2 + 25 + 9 = 36, so r² = 36",
+        "expr": "Eq(r**2, 36)"
+      },
+      {
+        "text": "r = √36 = 6",
+        "expr": "Eq(r, sqrt(36))"
+      }
+    ],
+    "answer": "6",
+    "choices": {
+      "A": "sqrt(2)",
+      "B": "6",
+      "C": "sqrt(34)",
+      "D": "36"
+    },
+    "correct_answer": "B"
+  },
+  "ai_area_volume_1": {
+    "symbols": [
+      {
+        "name": "L",
+        "assumptions": [
+          "positive"
+        ]
+      },
+      {
+        "name": "W",
+        "assumptions": [
+          "positive"
+        ]
+      },
+      {
+        "name": "A",
+        "assumptions": [
+          "positive"
+        ]
+      }
+    ],
+    "unknowns": [
+      "L",
+      "W",
+      "A"
+    ],
+    "given": [
+      {
+        "expr": "Eq(L, 14)",
+        "label": "Length in the figure"
+      },
+      {
+        "expr": "Eq(W, 6)",
+        "label": "Width in the figure"
+      },
+      {
+        "expr": "Eq(A, L*W)",
+        "label": "Area of a rectangle"
+      }
+    ],
+    "target": "A",
+    "steps": [
+      {
+        "text": "Area = length × width = 14 × 6",
+        "expr": "Eq(A, 14*6)"
+      },
+      {
+        "text": "14 × 6 = 84",
+        "expr": "Eq(A, 84)"
+      }
+    ],
+    "answer": "84",
+    "choices": {
+      "A": "20",
+      "B": "40",
+      "C": "84",
+      "D": "168"
+    },
+    "correct_answer": "C"
+  },
+  "ai_right_triangles_1": {
+    "symbols": [
+      {
+        "name": "b",
+        "assumptions": [
+          "positive"
+        ]
+      }
+    ],
+    "unknowns": [
+      "b"
+    ],
+    "given": [
+      {
+        "expr": "Eq(8**2 + b**2, 17**2)",
+        "label": "Pythagorean theorem"
+      }
+    ],
+    "target": "b",
+    "steps": [
+      {
+        "text": "b² = 17² − 8² = 289 − 64",
+        "expr": "Eq(b**2, 289 - 64)"
+      },
+      {
+        "text": "b² = 225",
+        "expr": "Eq(b**2, 225)"
+      },
+      {
+        "text": "b = 15",
+        "expr": "Eq(b, 15)"
+      }
+    ],
+    "answer": "15",
+    "choices": {
+      "A": "9",
+      "B": "15",
+      "C": "sqrt(353)",
+      "D": "25"
+    },
+    "correct_answer": "B"
+  },
+  "ai_circles_1": {
+    "symbols": [
+      {
+        "name": "h"
+      },
+      {
+        "name": "k"
+      },
+      {
+        "name": "r",
+        "assumptions": [
+          "positive"
+        ]
+      },
+      {
+        "name": "x"
+      },
+      {
+        "name": "y"
+      }
+    ],
+    "unknowns": [
+      "h",
+      "k",
+      "r"
+    ],
+    "given": [
+      {
+        "expr": "Eq(-2*h, 12)",
+        "label": "x-terms match the standard circle form"
+      },
+      {
+        "expr": "Eq(-2*k, -4)",
+        "label": "y-terms match the standard circle form"
+      },
+      {
+        "expr": "Eq(h**2 + k**2 - r**2, 6**2 + (-2)**2 - 81)",
+        "label": "Constant terms match the standard circle form"
+      }
+    ],
+    "target": "Tuple(h, k, r)",
+    "steps": [
+      {
+        "text": "Compare (x + 6)² + (y − 2)² = 81 with (x − h)² + (y − k)² = r²",
+        "expr": "Eq((x - h)**2 + (y - k)**2 - r**2, (x + 6)**2 + (y - 2)**2 - 81)"
+      },
+      {
+        "text": "h = −6",
+        "expr": "Eq(h, -6)"
+      },
+      {
+        "text": "k = 2",
+        "expr": "Eq(k, 2)"
+      },
+      {
+        "text": "r = √81 = 9",
+        "expr": "Eq(r, sqrt(81))"
+      }
+    ],
+    "answer": "Tuple(-6, 2, 9)",
+    "choices": {
+      "A": "Tuple(6, -2, 9)",
+      "B": "Tuple(-6, 2, 9)",
+      "C": "Tuple(-6, 2, 81)",
+      "D": "Tuple(6, -2, 81)"
+    },
+    "correct_answer": "B"
+  },
+  "ai_area_volume_2": {
+    "symbols": [
+      {
+        "name": "r",
+        "assumptions": [
+          "positive"
+        ]
+      },
+      {
+        "name": "d",
+        "assumptions": [
+          "positive"
+        ]
+      }
+    ],
+    "unknowns": [
+      "r",
+      "d"
+    ],
+    "given": [
+      {
+        "expr": "Eq(pi*r**2*6, 150*pi)",
+        "label": "Volume of a cylinder, V = πr²h"
+      },
+      {
+        "expr": "Eq(d, 2*r)",
+        "label": "Diameter is twice the radius"
+      }
+    ],
+    "target": "d",
+    "steps": [
+      {
+        "text": "150π = 6πr²",
+        "expr": "Eq(150*pi, 6*pi*r**2)"
+      },
+      {
+        "text": "r² = 25",
+        "expr": "Eq(r**2, 25)"
+      },
+      {
+        "text": "r = 5",
+        "expr": "Eq(r, 5)"
+      },
+      {
+        "text": "d = 10",
+        "expr": "Eq(d, 10)"
+      }
+    ],
+    "answer": "10",
+    "choices": {
+      "A": "5",
+      "B": "10",
+      "C": "25",
+      "D": "50"
+    },
+    "correct_answer": "B"
+  },
+  "ai_right_triangles_2": {
+    "symbols": [
+      {
+        "name": "DF",
+        "assumptions": [
+          "positive"
+        ]
+      },
+      {
+        "name": "DE",
+        "assumptions": [
+          "positive"
+        ]
+      },
+      {
+        "name": "EF",
+        "assumptions": [
+          "positive"
+        ]
+      },
+      {
+        "name": "tanE",
+        "assumptions": [
+          "positive"
+        ]
+      }
+    ],
+    "unknowns": [
+      "DF",
+      "DE",
+      "EF",
+      "tanE"
+    ],
+    "given": [
+      {
+        "expr": "Eq(DF/DE, Rational(7, 25))",
+        "label": "cos D = adjacent/hypotenuse = 7/25"
+      },
+      {
+        "expr": "Eq(DE, 25)",
+        "label": "Choose DE = 25 (ratios do not depend on scale)"
+      },
+      {
+        "expr": "Eq(DF**2 + EF**2, DE**2)",
+        "label": "Pythagorean theorem"
+      },
+      {
+        "expr": "Eq(tanE, DF/EF)",
+        "label": "Tangent = opposite/adjacent"
+      }
+    ],
+    "target": "tanE",
+    "steps": [
+      {
+        "text": "Let DF = 7 and DE = 25",
+        "expr": "Eq(Tuple(DF, DE), Tuple(7, 25))"
+      },
+      {
+        "text": "EF = √(25² − 7²)",
+        "expr": "Eq(EF, sqrt(25**2 - 7**2))"
+      },
+      {
+        "text": "EF = 24",
+        "expr": "Eq(EF, 24)"
+      },
+      {
+        "text": "tan E = DF/EF = 7/24",
+        "expr": "Eq(tanE, Rational(7, 24))"
+      }
+    ],
+    "answer": "Rational(7, 24)",
+    "choices": {
+      "A": "Rational(7, 24)",
+      "B": "Rational(24, 7)",
+      "C": "Rational(24, 25)",
+      "D": "Rational(7, 25)"
+    },
+    "correct_answer": "A"
+  },
+  "bank_lines_angles_1": {
+    "symbols": [
+      {
+        "name": "x"
+      }
+    ],
+    "unknowns": [
+      "x"
+    ],
+    "given": [
+      {
+        "expr": "Eq(3*x + 10, 112)",
+        "label": "Vertical angles are congruent"
+      }
+    ],
+    "target": "x",
+    "steps": [
+      {
+        "text": "3x + 10 = 112",
+        "expr": "Eq(3*x + 10, 112)"
+      },
+      {
+        "text": "3x = 102",
+        "expr": "Eq(3*x, 102)"
+      },
+      {
+        "text": "x = 34",
+        "expr": "Eq(x, 34)"
+      }
+    ],
+    "answer": "34",
+    "choices": {
+      "A": "Rational(58, 3)",
+      "B": "34",
+      "C": "Rational(112, 3)",
+      "D": "102"
+    },
+    "correct_answer": "B"
+  },
+  "ai_lines_angles_1": {
+    "symbols": [
+      {
+        "name": "x",
+        "assumptions": [
+          "positive"
+        ]
+      },
+      {
+        "name": "y",
+        "assumptions": [
+          "positive"
+        ]
+      }
+    ],
+    "unknowns": [
+      "x",
+      "y"
+    ],
+    "given": [
+      {
+        "expr": "Eq(y, 64)",
+        "label": "Corresponding angles on parallel lines are congruent"
+      },
+      {
+        "expr": "Eq(x + y, 180)",
+        "label": "Angles on a straight line sum to 180°"
+      }
+    ],
+    "target": "x",
+    "steps": [
+      {
+        "text": "The corresponding angle at line m measures 64°",
+        "expr": "Eq(y, 64)"
+      },
+      {
+        "text": "x = 180 − 64",
+        "expr": "Eq(x, 180 - 64)"
+      },
+      {
+        "text": "x = 116",
+        "expr": "Eq(x, 116)"
+      }
+    ],
+    "answer": "116",
+    "choices": {
+      "A": "26",
+      "B": "64",
+      "C": "116",
+      "D": "128"
+    },
+    "correct_answer": "C"
+  },
+  "ai_lines_angles_2": {
+    "symbols": [
+      {
+        "name": "x",
+        "assumptions": [
+          "positive"
+        ]
+      }
+    ],
+    "unknowns": [
+      "x"
+    ],
+    "given": [
+      {
+        "expr": "Eq(42 + x + 2*x, 180)",
+        "label": "Angles on a straight line sum to 180°"
+      }
+    ],
+    "target": "x",
+    "steps": [
+      {
+        "text": "42 + x + 2x = 180",
+        "expr": "Eq(42 + x + 2*x, 180)"
+      },
+      {
+        "text": "3x = 138",
+        "expr": "Eq(3*x, 138)"
+      },
+      {
+        "text": "x = 46",
+        "expr": "Eq(x, 46)"
+      }
+    ],
+    "answer": "46",
+    "choices": {
+      "A": "32",
+      "B": "46",
+      "C": "69",
+      "D": "92"
+    },
+    "correct_answer": "B"
+  },
+  "bank_lines_angles_2": {
+    "symbols": [
+      {
+        "name": "x",
+        "assumptions": [
+          "positive"
+        ]
+      }
+    ],
+    "unknowns": [
+      "x"
+    ],
+    "given": [
+      {
+        "expr": "Eq(118, 47 + x)",
+        "label": "Exterior angle theorem"
+      }
+    ],
+    "target": "x",
+    "steps": [
+      {
+        "text": "118 = 47 + x",
+        "expr": "Eq(118, 47 + x)"
+      },
+      {
+        "text": "x = 71",
+        "expr": "Eq(x, 71)"
+      }
+    ],
+    "answer": "71",
+    "choices": {
+      "A": "47",
+      "B": "62",
+      "C": "71",
+      "D": "165"
+    },
+    "correct_answer": "C"
+  },
+  "ai_lines_angles_3": {
+    "symbols": [
+      {
+        "name": "x",
+        "assumptions": [
+          "positive"
+        ]
+      },
+      {
+        "name": "P",
+        "assumptions": [
+          "positive"
+        ]
+      },
+      {
+        "name": "Q",
+        "assumptions": [
+          "positive"
+        ]
+      },
+      {
+        "name": "R",
+        "assumptions": [
+          "positive"
+        ]
+      }
+    ],
+    "unknowns": [
+      "x",
+      "P",
+      "Q",
+      "R"
+    ],
+    "given": [
+      {
+        "expr": "Eq(Q, x)",
+        "label": "Angle Q in the figure"
+      },
+      {
+        "expr": "Eq(P, 3*x + 15)",
+        "label": "Angle P in the figure"
+      },
+      {
+        "expr": "Eq(R, Q)",
+        "label": "Base angles of an isosceles triangle are congruent"
+      },
+      {
+        "expr": "Eq(P + Q + R, 180)",
+        "label": "Angles in a triangle sum to 180°"
+      }
+    ],
+    "target": "P",
+    "steps": [
+      {
+        "text": "Angles Q and R both measure x°",
+        "expr": "Eq(R, x)"
+      },
+      {
+        "text": "x + x + (3x + 15) = 180",
+        "expr": "Eq(x + x + (3*x + 15), 180)"
+      },
+      {
+        "text": "x = 33",
+        "expr": "Eq(x, 33)"
+      },
+      {
+        "text": "Angle P = 3(33) + 15 = 114°",
+        "expr": "Eq(P, 3*33 + 15)"
+      },
+      {
+        "text": "Angle P measures 114°",
+        "expr": "Eq(P, 114)"
+      }
+    ],
+    "answer": "114",
+    "choices": {
+      "A": "33",
+      "B": "66",
+      "C": "114",
+      "D": "147"
+    },
+    "correct_answer": "C"
+  },
+  "bank_similar_triangles_1": {
+    "symbols": [
+      {
+        "name": "x",
+        "assumptions": [
+          "positive"
+        ]
+      },
+      {
+        "name": "AB",
+        "assumptions": [
+          "positive"
+        ]
+      }
+    ],
+    "unknowns": [
+      "x",
+      "AB"
+    ],
+    "given": [
+      {
+        "expr": "Eq(AB, 6 + 4)",
+        "label": "AB = AD + DB"
+      },
+      {
+        "expr": "Eq(x/9, AB/6)",
+        "label": "Corresponding sides of similar triangles are proportional"
+      }
+    ],
+    "target": "x",
+    "steps": [
+      {
+        "text": "AB = 6 + 4 = 10",
+        "expr": "Eq(AB, 10)"
+      },
+      {
+        "text": "x/9 = 10/6",
+        "expr": "Eq(x/9, Rational(10, 6))"
+      },
+      {
+        "text": "x = 15",
+        "expr": "Eq(x, 15)"
+      }
+    ],
+    "answer": "15",
+    "choices": {
+      "A": "13",
+      "B": "Rational(27, 2)",
+      "C": "15",
+      "D": "18"
+    },
+    "correct_answer": "C"
+  },
+  "ai_circles_2": {
+    "symbols": [
+      {
+        "name": "theta",
+        "assumptions": [
+          "positive"
+        ]
+      },
+      {
+        "name": "A",
+        "assumptions": [
+          "positive"
+        ]
+      }
+    ],
+    "unknowns": [
+      "theta",
+      "A"
+    ],
+    "given": [
+      {
+        "expr": "Eq(theta + 80, 360)",
+        "label": "A full circle is 360°"
+      },
+      {
+        "expr": "Eq(A, theta/360*pi*9**2)",
+        "label": "Area of a sector"
+      }
+    ],
+    "target": "A",
+    "steps": [
+      {
+        "text": "Unshaded central angle = 360° − 80° = 280°",
+        "expr": "Eq(theta, 280)"
+      },
+      {
+        "text": "Area = (280/360) · π(9)²",
+        "expr": "Eq(A, Rational(280, 360)*pi*9**2)"
+      },
+      {
+        "text": "Area = 63π",
+        "expr": "Eq(A, 63*pi)"
+      }
+    ],
+    "answer": "63*pi",
+    "choices": {
+      "A": "4*pi",
+      "B": "18*pi",
+      "C": "63*pi",
+      "D": "81*pi"
+    },
+    "correct_answer": "C"
+  },
+  "bank_right_triangles_3": {
+    "symbols": [
+      {
+        "name": "a",
+        "assumptions": [
+          "positive"
+        ]
+      },
+      {
+        "name": "c",
+        "assumptions": [
+          "positive"
+        ]
+      }
+    ],
+    "unknowns": [
+      "a",
+      "c"
+    ],
+    "given": [
+      {
+        "expr": "Eq(a**2 + 20**2, 29**2)",
+        "label": "Pythagorean theorem"
+      },
+      {
+        "expr": "Eq(c, a/29)",
+        "label": "Cosine = adjacent/hypotenuse"
+      }
+    ],
+    "target": "c",
+    "steps": [
+      {
+        "text": "Adjacent leg = √(29² − 20²)",
+        "expr": "Eq(a, sqrt(29**2 - 20**2))"
+      },
+      {
+        "text": "√(29² − 20²) = √441 = 21",
+        "expr": "Eq(a, sqrt(441))"
+      },
+      {
+        "text": "The adjacent leg is 21",
+        "expr": "Eq(a, 21)"
+      },
+      {
+        "text": "cos θ = 21/29",
+        "expr": "Eq(c, Rational(21, 29))"
+      }
+    ],
+    "answer": "Rational(21, 29)",
+    "choices": {
+      "A": "Rational(20, 29)",
+      "B": "Rational(20, 21)",
+      "C": "Rational(21, 29)",
+      "D": "Rational(21, 20)"
+    },
+    "correct_answer": "C"
+  },
+  "ai_area_volume_3": {
+    "symbols": [
+      {
+        "name": "r",
+        "assumptions": [
+          "positive"
+        ]
+      }
+    ],
+    "unknowns": [
+      "r"
+    ],
+    "given": [
+      {
+        "expr": "Eq((3*r)*(2*r) + pi*r**2/2, 216 + 18*pi)",
+        "label": "Rectangle area plus semicircle area is the total area"
+      }
+    ],
+    "target": "r",
+    "steps": [
+      {
+        "text": "The rectangle has area (3r)(2r) = 6r²",
+        "expr": "Eq((3*r)*(2*r), 6*r**2)"
+      },
+      {
+        "text": "r²(6 + π/2) = 216 + 18π",
+        "expr": "Eq(r**2*(6 + pi/2), 216 + 18*pi)"
+      },
+      {
+        "text": "216 + 18π = 36(6 + π/2)",
+        "expr": "Eq(216 + 18*pi, 36*(6 + pi/2))"
+      },
+      {
+        "text": "r² = 36",
+        "expr": "Eq(r**2, 36)"
+      },
+      {
+        "text": "r = 6",
+        "expr": "Eq(r, 6)"
+      }
+    ],
+    "answer": "6",
+    "choices": {
+      "A": "3",
+      "B": "6",
+      "C": "12",
+      "D": "18"
+    },
+    "correct_answer": "B"
+  },
+  "bank_area_volume_3": {
+    "symbols": [
+      {
+        "name": "V",
+        "assumptions": [
+          "positive"
+        ]
+      }
+    ],
+    "unknowns": [
+      "V"
+    ],
+    "given": [
+      {
+        "expr": "Eq(V, 9*4*5)",
+        "label": "Volume of a rectangular prism"
+      }
+    ],
+    "target": "V",
+    "steps": [
+      {
+        "text": "Volume = length × width × height = 9 × 4 × 5",
+        "expr": "Eq(V, 9*4*5)"
+      },
+      {
+        "text": "9 × 4 × 5 = 180",
+        "expr": "Eq(V, 180)"
+      }
+    ],
+    "answer": "180",
+    "choices": {
+      "A": "18",
+      "B": "101",
+      "C": "180",
+      "D": "202"
+    },
+    "correct_answer": "C"
+  }
+}

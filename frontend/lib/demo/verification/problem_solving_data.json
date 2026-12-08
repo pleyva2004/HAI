@@ -1,0 +1,294 @@
+{
+  "bank_ratios_percentages_1": {
+    "symbols": [{"name": "s", "assumptions": ["positive"]}, {"name": "g", "assumptions": ["positive"]}],
+    "unknowns": ["s", "g"],
+    "given": [
+      {"expr": "Eq(12*2, 3*s)", "label": "Flour to sugar is 3 to 2, with 12 cups of flour"},
+      {"expr": "Eq(3*g, 12)", "label": "Number of 3-cup groups of flour"}
+    ],
+    "target": "s",
+    "steps": [
+      {"text": "12 cups of flour is 4 groups of 3 cups", "expr": "Eq(g, 4)"},
+      {"text": "The recipe needs 4 · 2 = 8 cups of sugar", "expr": "Eq(s, 4*2)"},
+      {"text": "4 · 2 = 8", "expr": "Eq(s, 8)"}
+    ],
+    "answer": "8",
+    "choices": {"A": "6", "B": "8", "C": "11", "D": "18"},
+    "correct_answer": "B"
+  },
+  "bank_probability_1": {
+    "symbols": [{"name": "n", "assumptions": ["positive"]}, {"name": "p", "assumptions": ["positive"]}],
+    "unknowns": ["n", "p"],
+    "given": [
+      {"expr": "Eq(n, 5 + 3 + 2)", "label": "Total marbles: red, blue and green"},
+      {"expr": "Eq(p, 3/n)", "label": "Probability = favorable outcomes / total outcomes"}
+    ],
+    "target": "p",
+    "steps": [
+      {"text": "There are 5 + 3 + 2 = 10 marbles", "expr": "Eq(n, 10)"},
+      {"text": "3 are blue, so the probability is 3/10", "expr": "Eq(p, Rational(3, 10))"}
+    ],
+    "answer": "Rational(3, 10)",
+    "choices": {"A": "Rational(3, 10)", "B": "Rational(3, 7)", "C": "Rational(1, 3)", "D": "Rational(7, 10)"},
+    "correct_answer": "A"
+  },
+  "bank_statistics_1": {
+    "symbols": [{"name": "M"}],
+    "unknowns": ["M"],
+    "given": [
+      {"expr": "Eq(M, sorted([7, 3, 9, 12, 3])[2])", "label": "Median of 5 values is the 3rd value in order"}
+    ],
+    "target": "M",
+    "steps": [
+      {"text": "In order, the data are 3, 3, 7, 9, 12", "expr": "Eq(Tuple(*sorted([7, 3, 9, 12, 3])), Tuple(3, 3, 7, 9, 12))"},
+      {"text": "The middle value is 7", "expr": "Eq(M, 7)"}
+    ],
+    "answer": "7",
+    "choices": {"A": "3", "B": "6.8", "C": "7", "D": "9"},
+    "correct_answer": "C"
+  },
+  "bank_probability_2": {
+    "symbols": [{"name": "n", "assumptions": ["positive"]}, {"name": "p", "assumptions": ["positive"]}],
+    "unknowns": ["n", "p"],
+    "given": [
+      {"expr": "Eq(n, 48 + 21)", "label": "Bus riders: 48 juniors and 21 seniors"},
+      {"expr": "Eq(p, 21/n)", "label": "Conditional probability = senior riders / all riders"}
+    ],
+    "target": "p",
+    "steps": [
+      {"text": "There are 48 + 21 = 69 bus riders", "expr": "Eq(n, 69)"},
+      {"text": "21 are seniors, so the probability is 21/69", "expr": "Eq(p, Rational(21, 69))"},
+      {"text": "21/69 = 7/23", "expr": "Eq(p, Rational(7, 23))"}
+    ],
+    "answer": "Rational(7, 23)",
+    "choices": {"A": "Rational(3, 10)", "B": "Rational(7, 23)", "C": "Rational(7, 50)", "D": "Rational(16, 23)"},
+    "correct_answer": "B"
+  },
+  "bank_ratios_percentages_2": {
+    "symbols": [{"name": "P", "assumptions": ["positive"]}, {"name": "F", "assumptions": ["positive"]}, {"name": "r", "assumptions": ["positive"]}],
+    "unknowns": ["P", "F", "r"],
+    "given": [
+      {"expr": "Eq(P, 100)", "label": "Take an original price of 100 (the percent does not depend on it)"},
+      {"expr": "Eq(F, P*(1 + Rational(20, 100))*(1 - Rational(25, 100)))", "label": "Increase by 20%, then decrease by 25%"},
+      {"expr": "Eq(F, r*P/100)", "label": "Final price is r percent of the original"}
+    ],
+    "target": "r",
+    "steps": [
+      {"text": "1.20 × 0.75 = 0.90", "expr": "Eq(1.20*0.75, 0.90)"},
+      {"text": "The final price is 90% of the original", "expr": "Eq(F, 0.90*P)"}
+    ],
+    "answer": "90",
+    "choices": {"A": "85", "B": "90", "C": "95", "D": "105"},
+    "correct_answer": "B"
+  },
+  "bank_statistics_2": {
+    "symbols": [{"name": "a"}, {"name": "b"}, {"name": "x"}],
+    "unknowns": ["a", "b", "x"],
+    "given": [
+      {"expr": "Eq(a, 8*15)", "label": "Sum of 8 numbers = count × mean"},
+      {"expr": "Eq(b, 9*17)", "label": "Sum of 9 numbers = count × mean"},
+      {"expr": "Eq(a + x, b)", "label": "Adding the ninth number gives the new sum"}
+    ],
+    "target": "x",
+    "steps": [
+      {"text": "The first 8 numbers sum to 8 · 15 = 120", "expr": "Eq(a, 120)"},
+      {"text": "All 9 sum to 9 · 17 = 153", "expr": "Eq(b, 153)"},
+      {"text": "The ninth number is 153 − 120 = 33", "expr": "Eq(x, 153 - 120)"},
+      {"text": "153 − 120 = 33", "expr": "Eq(x, 33)"}
+    ],
+    "answer": "33",
+    "choices": {"A": "2", "B": "19", "C": "33", "D": "153"},
+    "correct_answer": "C"
+  },
+  "bank_ratios_percentages_3": {
+    "symbols": [{"name": "x", "assumptions": ["positive"]}, {"name": "y", "assumptions": ["positive"]}, {"name": "z", "assumptions": ["positive"]}, {"name": "r", "assumptions": ["positive"]}],
+    "unknowns": ["x", "y", "z", "r"],
+    "given": [
+      {"expr": "Eq(z, 100)", "label": "Take z = 100 (the percent does not depend on it)"},
+      {"expr": "Eq(y, z*(1 - Rational(20, 100)))", "label": "y is 20% less than z"},
+      {"expr": "Eq(x, y*(1 + Rational(150, 100)))", "label": "x is 150% greater than y"},
+      {"expr": "Eq(x, r*z/100)", "label": "x is r percent of z"}
+    ],
+    "target": "r",
+    "steps": [
+      {"text": "y = 0.8z", "expr": "Eq(y, 0.8*z)"},
+      {"text": "x = 2.5y", "expr": "Eq(x, 2.5*y)"},
+      {"text": "x = 2.5(0.8z) = 2z", "expr": "Eq(x, 2*z)"},
+      {"text": "2z is 200% of z", "expr": "Eq(2*z, Rational(200, 100)*z)"}
+    ],
+    "answer": "200",
+    "choices": {"A": "120", "B": "130", "C": "200", "D": "250"},
+    "correct_answer": "C"
+  },
+  "ai_ratios_percentages_1": {
+    "symbols": [{"name": "w", "assumptions": ["positive"]}, {"name": "g", "assumptions": ["positive"]}],
+    "unknowns": ["w", "g"],
+    "given": [
+      {"expr": "Eq(20*3, 5*w)", "label": "Blue to white is 5 to 3, with 20 liters of blue"},
+      {"expr": "Eq(5*g, 20)", "label": "Number of 5-liter groups of blue"}
+    ],
+    "target": "w",
+    "steps": [
+      {"text": "20 liters of blue is 4 groups of 5 liters", "expr": "Eq(g, 4)"},
+      {"text": "The mixture needs 4 · 3 = 12 liters of white", "expr": "Eq(w, 4*3)"},
+      {"text": "4 · 3 = 12", "expr": "Eq(w, 12)"}
+    ],
+    "answer": "12",
+    "choices": {"A": "12", "B": "15", "C": "18", "D": "Rational(100, 3)"},
+    "correct_answer": "A"
+  },
+  "ai_statistics_1": {
+    "symbols": [{"name": "M"}],
+    "unknowns": ["M"],
+    "given": [
+      {"expr": "Eq(M, Rational(1, 2)*(sorted([14, 8, 20, 11, 8, 17])[2] + sorted([14, 8, 20, 11, 8, 17])[3]))", "label": "Median of 6 values is the mean of the 3rd and 4th in order"}
+    ],
+    "target": "M",
+    "steps": [
+      {"text": "In order, the data are 8, 8, 11, 14, 17, 20", "expr": "Eq(Tuple(*sorted([14, 8, 20, 11, 8, 17])), Tuple(8, 8, 11, 14, 17, 20))"},
+      {"text": "The median is (11 + 14)/2", "expr": "Eq(M, Rational(11 + 14, 2))"},
+      {"text": "(11 + 14)/2 = 12.5", "expr": "Eq(M, 12.5)"}
+    ],
+    "answer": "12.5",
+    "choices": {"A": "8", "B": "12.5", "C": "13", "D": "15.5"},
+    "correct_answer": "B"
+  },
+  "ai_probability_1": {
+    "symbols": [{"name": "n", "assumptions": ["positive"]}, {"name": "p", "assumptions": ["positive"]}],
+    "unknowns": ["n", "p"],
+    "given": [
+      {"expr": "Eq(n, 54 + 18)", "label": "Prefer streaming: 54 under 40 and 18 age 40 or older"},
+      {"expr": "Eq(p, 18/n)", "label": "Conditional probability = 40-or-older fans / all who prefer streaming"}
+    ],
+    "target": "p",
+    "steps": [
+      {"text": "There are 54 + 18 = 72 who prefer streaming", "expr": "Eq(n, 72)"},
+      {"text": "18 are 40 or older, so the probability is 18/72", "expr": "Eq(p, Rational(18, 72))"},
+      {"text": "18/72 = 1/4", "expr": "Eq(p, Rational(1, 4))"}
+    ],
+    "answer": "Rational(1, 4)",
+    "choices": {"A": "Rational(3, 25)", "B": "Rational(1, 4)", "C": "Rational(3, 10)", "D": "Rational(3, 4)"},
+    "correct_answer": "B"
+  },
+  "ai_ratios_percentages_2": {
+    "symbols": [{"name": "P", "assumptions": ["positive"]}, {"name": "F", "assumptions": ["positive"]}, {"name": "r", "assumptions": ["positive"]}],
+    "unknowns": ["P", "F", "r"],
+    "given": [
+      {"expr": "Eq(P, 100)", "label": "Take an original price of 100 (the percent does not depend on it)"},
+      {"expr": "Eq(F, P*(1 + Rational(40, 100))*(1 - Rational(30, 100)))", "label": "Raise by 40%, then discount by 30%"},
+      {"expr": "Eq(F, r*P/100)", "label": "Final price is r percent of the original"}
+    ],
+    "target": "r",
+    "steps": [
+      {"text": "1.40 × 0.70 = 0.98", "expr": "Eq(1.40*0.70, 0.98)"},
+      {"text": "The final price is 98% of the original", "expr": "Eq(F, 0.98*P)"}
+    ],
+    "answer": "98",
+    "choices": {"A": "70", "B": "98", "C": "102", "D": "110"},
+    "correct_answer": "B"
+  },
+  "bank_probability_3": {
+    "symbols": [{"name": "c", "assumptions": ["positive"]}, {"name": "p", "assumptions": ["positive"]}],
+    "unknowns": ["c", "p"],
+    "given": [
+      {"expr": "Eq(c, 24 + 36)", "label": "Table: car riders in grades 11 and 12"},
+      {"expr": "Eq(p, 36/c)", "label": "Conditional probability = grade 12 car riders / all car riders"}
+    ],
+    "target": "p",
+    "steps": [
+      {"text": "There are 60 students who travel by car", "expr": "Eq(c, 60)"},
+      {"text": "36 of them are in grade 12, so the probability is 36/60", "expr": "Eq(p, Rational(36, 60))"},
+      {"text": "36/60 = 3/5", "expr": "Eq(p, Rational(3, 5))"}
+    ],
+    "answer": "Rational(3, 5)",
+    "choices": {"A": "Rational(6, 25)", "B": "Rational(7, 15)", "C": "Rational(18, 35)", "D": "Rational(3, 5)"},
+    "correct_answer": "D"
+  },
+  "ai_statistics_2": {
+    "symbols": [{"name": "T", "assumptions": ["positive"]}, {"name": "n", "assumptions": ["positive"]}, {"name": "m", "assumptions": ["positive"]}],
+    "unknowns": ["T", "n", "m"],
+    "given": [
+      {"expr": "Eq(T, 0*3 + 1*5 + 2*4 + 3*6 + 4*2)", "label": "Total books = sum of books × number of students"},
+      {"expr": "Eq(n, 3 + 5 + 4 + 6 + 2)", "label": "Number of students in the table"},
+      {"expr": "Eq(m, T/n)", "label": "Mean = total / count"}
+    ],
+    "target": "m",
+    "steps": [
+      {"text": "The total number of books is 39", "expr": "Eq(T, 39)"},
+      {"text": "There are 20 students", "expr": "Eq(n, 20)"},
+      {"text": "39/20 = 1.95", "expr": "Eq(m, Rational(39, 20))"},
+      {"text": "The mean is 1.95", "expr": "Eq(m, 1.95)"}
+    ],
+    "answer": "1.95",
+    "choices": {"A": "1.95", "B": "2", "C": "3", "D": "7.8"},
+    "correct_answer": "A"
+  },
+  "bank_ratios_percentages_4": {
+    "symbols": [{"name": "d", "assumptions": ["positive"]}, {"name": "r", "assumptions": ["positive"]}],
+    "unknowns": ["d", "r"],
+    "given": [
+      {"expr": "Eq(d, 30 - 24)", "label": "Table: student price rose from $24 to $30"},
+      {"expr": "Eq(r, d/24*100)", "label": "Percent increase = increase / original × 100"}
+    ],
+    "target": "r",
+    "steps": [
+      {"text": "An increase of $6", "expr": "Eq(d, 6)"},
+      {"text": "6/24 = 0.25", "expr": "Eq(d/24, 0.25)"},
+      {"text": "That is 25%", "expr": "Eq(r, 25)"}
+    ],
+    "answer": "25",
+    "choices": {"A": "6", "B": "20", "C": "25", "D": "125"},
+    "correct_answer": "C"
+  },
+  "ai_statistics_3": {
+    "symbols": [{"name": "m"}, {"name": "b"}],
+    "unknowns": ["m", "b"],
+    "given": [
+      {"expr": "Eq(m*0 + b, 50)", "label": "Line of best fit passes through (0, 50)"},
+      {"expr": "Eq(m*10 + b, 90)", "label": "Line of best fit passes through (10, 90)"}
+    ],
+    "target": "m",
+    "steps": [
+      {"text": "The line passes through (0, 50)", "expr": "Eq(b, 50)"},
+      {"text": "The slope is (90 − 50)/10", "expr": "Eq(m, Rational(90 - 50, 10))"},
+      {"text": "The slope is 4 points per hour", "expr": "Eq(m, 4)"}
+    ],
+    "answer": "4",
+    "choices": {"A": "Eq(m, 4)", "B": "Eq(m, Rational(1, 4))", "C": "Eq(m, 50)", "D": "Eq(b, 4)"},
+    "correct_answer": "A"
+  },
+  "bank_ratios_percentages_5": {
+    "symbols": [{"name": "a", "assumptions": ["positive"]}, {"name": "b", "assumptions": ["positive"]}, {"name": "r"}],
+    "unknowns": ["a", "b", "r"],
+    "given": [
+      {"expr": "Eq(a, 160)", "label": "Graph: members at the end of 2016"},
+      {"expr": "Eq(b, 360)", "label": "Graph: members at the end of 2020"},
+      {"expr": "Eq(r, (b - a)/(2020 - 2016))", "label": "Average rate of change = change in members / change in years"}
+    ],
+    "target": "r",
+    "steps": [
+      {"text": "(360 − 160)/(2020 − 2016) = 200/4", "expr": "Eq((b - a)/(2020 - 2016), Rational(200, 4))"},
+      {"text": "200/4 = 50 members per year", "expr": "Eq(r, 50)"}
+    ],
+    "answer": "50",
+    "choices": {"A": "40", "B": "50", "C": "90", "D": "200"},
+    "correct_answer": "B"
+  },
+  "ai_statistics_4": {
+    "symbols": [{"name": "f", "assumptions": ["nonnegative"]}, {"name": "h", "assumptions": ["nonnegative"]}, {"name": "d"}],
+    "unknowns": ["f", "h", "d"],
+    "given": [
+      {"expr": "Eq(f, 60)", "label": "Graph: fantasy books borrowed"},
+      {"expr": "Eq(h, 25)", "label": "Graph: history books borrowed"},
+      {"expr": "Eq(d, f - h)", "label": "How many more = difference"}
+    ],
+    "target": "d",
+    "steps": [
+      {"text": "The difference is 60 − 25", "expr": "Eq(d, 60 - 25)"},
+      {"text": "60 − 25 = 35", "expr": "Eq(d, 35)"}
+    ],
+    "answer": "35",
+    "choices": {"A": "25", "B": "35", "C": "40", "D": "85"},
+    "correct_answer": "B"
+  }
+}

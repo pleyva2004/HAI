@@ -1,0 +1,240 @@
+{
+  "sample_alg_1": {
+    "symbols": [{"name": "x"}],
+    "unknowns": ["x"],
+    "given": [{"expr": "Eq(3*x + 7, 22)", "label": "Equation in the question"}],
+    "target": "x",
+    "steps": [
+      {"text": "3x = 15", "expr": "Eq(3*x, 15)"},
+      {"text": "x = 5", "expr": "Eq(x, 5)"}
+    ],
+    "answer": "5",
+    "choices": {"A": "3", "B": "5", "C": "7", "D": "9"},
+    "correct_answer": "B"
+  },
+  "sample_alg_2": {
+    "symbols": [{"name": "x"}],
+    "unknowns": ["x"],
+    "given": [{"expr": "Eq(2*(x - 4) + 5, 17)", "label": "Equation in the question"}],
+    "target": "x",
+    "steps": [
+      {"text": "2x − 8 + 5 = 17", "expr": "Eq(2*x - 8 + 5, 17)"},
+      {"text": "2x − 3 = 17", "expr": "Eq(2*x - 3, 17)"},
+      {"text": "2x = 20", "expr": "Eq(2*x, 20)"},
+      {"text": "x = 10", "expr": "Eq(x, 10)"}
+    ],
+    "answer": "10",
+    "choices": {"A": "6", "B": "8", "C": "10", "D": "12"},
+    "correct_answer": "C"
+  },
+  "sample_alg_3": {
+    "symbols": [{"name": "x"}],
+    "unknowns": ["x"],
+    "given": [{"expr": "Eq(x**2 - 5*x + 6, 0)", "label": "Equation in the question"}],
+    "target": "x",
+    "target_mode": "set",
+    "steps": [
+      {"text": "x² − 5x + 6 factors as (x − 2)(x − 3)", "expr": "Eq(x**2 - 5*x + 6, (x - 2)*(x - 3))"},
+      {"text": "(x − 2)(x − 3) = 0", "expr": "Eq((x - 2)*(x - 3), 0)"},
+      {"text": "x = 2 or x = 3", "expr": "Eq(SOLUTIONS, FiniteSet(2, 3))"}
+    ],
+    "answer": "FiniteSet(2, 3)",
+    "choices": {
+      "A": "Eq(SOLUTIONS, FiniteSet(2, 3))",
+      "B": "Eq(SOLUTIONS, FiniteSet(-2, -3))",
+      "C": "Eq(SOLUTIONS, FiniteSet(1, 6))",
+      "D": "Eq(SOLUTIONS, FiniteSet(-1, -6))"
+    },
+    "correct_answer": "A"
+  },
+  "bank_linear_functions_1": {
+    "symbols": [{"name": "y"}],
+    "unknowns": ["y"],
+    "given": [{"expr": "Eq(y, 4*5 + 9)", "label": "f(x) = 4x + 9 evaluated at x = 5"}],
+    "target": "y",
+    "steps": [
+      {"text": "f(5) = 4(5) + 9", "expr": "Eq(y, 4*5 + 9)"},
+      {"text": "f(5) = 20 + 9", "expr": "Eq(y, 20 + 9)"},
+      {"text": "f(5) = 29", "expr": "Eq(y, 29)"}
+    ],
+    "answer": "29",
+    "choices": {"A": "18", "B": "29", "C": "56", "D": "20"},
+    "correct_answer": "B"
+  },
+  "bank_systems_of_equations_1": {
+    "symbols": [{"name": "x"}, {"name": "y"}],
+    "unknowns": ["x", "y"],
+    "given": [
+      {"expr": "Eq(x + y, 14)", "label": "First equation"},
+      {"expr": "Eq(x - y, 4)", "label": "Second equation"}
+    ],
+    "target": "x*y",
+    "steps": [
+      {"text": "Adding the equations gives 2x = 18", "expr": "Eq(2*x, 18)"},
+      {"text": "x = 9", "expr": "Eq(x, 9)"},
+      {"text": "y = 14 − 9 = 5", "expr": "Eq(y, 14 - 9)"},
+      {"text": "xy = 9 · 5 = 45", "expr": "Eq(x*y, 9*5)"}
+    ],
+    "answer": "45",
+    "choices": {"A": "9", "B": "45", "C": "56", "D": "14"},
+    "correct_answer": "B"
+  },
+  "bank_linear_functions_2": {
+    "symbols": [{"name": "m"}, {"name": "b"}],
+    "unknowns": ["m", "b"],
+    "given": [
+      {"expr": "Eq(5, 2*m + b)", "label": "The line passes through (2, 5)"},
+      {"expr": "Eq(-3, 6*m + b)", "label": "The line passes through (6, −3)"}
+    ],
+    "target": "b",
+    "steps": [
+      {"text": "The slope is (−3 − 5)/(6 − 2)", "expr": "Eq(m, Rational(-3 - 5, 6 - 2))"},
+      {"text": "−8/4 = −2", "expr": "Eq(m, -2)"},
+      {"text": "5 = −2(2) + b", "expr": "Eq(5, -2*2 + b)"},
+      {"text": "b = 9", "expr": "Eq(b, 9)"}
+    ],
+    "answer": "9",
+    "choices": {"A": "-2", "B": "1", "C": "9", "D": "Rational(9, 2)"},
+    "correct_answer": "C"
+  },
+  "bank_systems_of_equations_2": {
+    "symbols": [{"name": "k"}],
+    "unknowns": ["k"],
+    "given": [
+      {"expr": "Eq(k*(-4) - (-6)*5, 0)", "label": "No solution requires parallel lines: the coefficients are proportional"},
+      {"expr": "Ne(Rational(8, 3), Rational(-6, -4))", "label": "No solution requires distinct lines: the constants are not in the same ratio"}
+    ],
+    "target": "k",
+    "steps": [
+      {"text": "k/5 = (−6)/(−4)", "expr": "Eq(k/5, Rational(-6, -4))"},
+      {"text": "k/5 = 3/2", "expr": "Eq(k/5, Rational(3, 2))"},
+      {"text": "k = 15/2", "expr": "Eq(k, Rational(15, 2))"},
+      {"text": "8/3 ≠ 3/2, so the lines do not coincide", "expr": "Ne(Rational(8, 3), Rational(3, 2))"}
+    ],
+    "answer": "Rational(15, 2)",
+    "choices": {"A": "Rational(10, 3)", "B": "Rational(-15, 2)", "C": "Rational(40, 3)", "D": "Rational(15, 2)"},
+    "correct_answer": "D"
+  },
+  "ai_linear_equations_1": {
+    "symbols": [{"name": "x"}],
+    "unknowns": ["x"],
+    "given": [{"expr": "Eq(5*x - 8, 27)", "label": "Equation in the question"}],
+    "target": "x",
+    "steps": [
+      {"text": "5x = 35", "expr": "Eq(5*x, 35)"},
+      {"text": "x = 7", "expr": "Eq(x, 7)"}
+    ],
+    "answer": "7",
+    "choices": {"A": "Rational(19, 5)", "B": "7", "C": "35", "D": "30"},
+    "correct_answer": "B"
+  },
+  "ai_linear_functions_1": {
+    "symbols": [{"name": "h", "assumptions": ["positive"]}],
+    "unknowns": ["h"],
+    "given": [{"expr": "Eq(65*h + 80, 470)", "label": "Total cost C(h) = 65h + 80 equals $470"}],
+    "target": "h",
+    "steps": [
+      {"text": "65h + 80 = 470", "expr": "Eq(65*h + 80, 470)"},
+      {"text": "65h = 390", "expr": "Eq(65*h, 390)"},
+      {"text": "h = 6", "expr": "Eq(h, 6)"}
+    ],
+    "answer": "6",
+    "choices": {"A": "6", "B": "7.2", "C": "8.5", "D": "390"},
+    "correct_answer": "A"
+  },
+  "ai_systems_of_equations_1": {
+    "symbols": [{"name": "x"}, {"name": "y"}],
+    "unknowns": ["x", "y"],
+    "given": [
+      {"expr": "Eq(2*x + y, 17)", "label": "First equation"},
+      {"expr": "Eq(x - y, 4)", "label": "Second equation"}
+    ],
+    "target": "x*y",
+    "steps": [
+      {"text": "Adding the equations gives 3x = 21", "expr": "Eq(3*x, 21)"},
+      {"text": "x = 7", "expr": "Eq(x, 7)"},
+      {"text": "y = 7 − 4 = 3", "expr": "Eq(y, 7 - 4)"},
+      {"text": "xy = 7 · 3 = 21", "expr": "Eq(x*y, 7*3)"}
+    ],
+    "answer": "21",
+    "choices": {"A": "7", "B": "10", "C": "21", "D": "68"},
+    "correct_answer": "C"
+  },
+  "ai_linear_equations_2": {
+    "symbols": [{"name": "a"}, {"name": "x"}],
+    "unknowns": ["a"],
+    "given": [
+      {"expr": "Eq(2*a - 3, 7)", "label": "No solution requires matching x-coefficients"},
+      {"expr": "Ne(5*a, 20)", "label": "No solution requires different constant terms"}
+    ],
+    "target": "a",
+    "steps": [
+      {"text": "Rewrite as (2a − 3)x + 5a = 7x + 20", "expr": "Eq(a*(2*x + 5) - 3*x, (2*a - 3)*x + 5*a)"},
+      {"text": "2a − 3 = 7", "expr": "Eq(2*a - 3, 7)"},
+      {"text": "a = 5", "expr": "Eq(a, 5)"},
+      {"text": "5a = 25", "expr": "Eq(5*a, 25)"},
+      {"text": "25 ≠ 20", "expr": "Ne(5*a, 20)"}
+    ],
+    "answer": "5",
+    "choices": {"A": "2", "B": "Rational(7, 2)", "C": "4", "D": "5"},
+    "correct_answer": "D"
+  },
+  "bank_linear_functions_3": {
+    "symbols": [{"name": "m"}, {"name": "b"}, {"name": "x"}],
+    "unknowns": ["m", "b"],
+    "given": [
+      {"expr": "Eq(2*m + b, 11)", "label": "Table: f(2) = 11"},
+      {"expr": "Eq(4*m + b, 19)", "label": "Table: f(4) = 19"},
+      {"expr": "Eq(6*m + b, 27)", "label": "Table: f(6) = 27"}
+    ],
+    "target": "m*x + b",
+    "steps": [
+      {"text": "The slope is (19 − 11)/(4 − 2)", "expr": "Eq(m, Rational(19 - 11, 4 - 2))"},
+      {"text": "8/2 = 4", "expr": "Eq(m, 4)"},
+      {"text": "11 = 4(2) + b", "expr": "Eq(11, 4*2 + b)"},
+      {"text": "b = 3", "expr": "Eq(b, 3)"},
+      {"text": "f(x) = 4x + 3", "expr": "Eq(m*x + b, 4*x + 3)"}
+    ],
+    "answer": "4*x + 3",
+    "choices": {
+      "A": "Eq(m*x + b, 2*x + 7)",
+      "B": "Eq(m*x + b, 4*x + 3)",
+      "C": "Eq(m*x + b, 4*x + 11)",
+      "D": "Eq(m*x + b, 8*x - 5)"
+    },
+    "correct_answer": "B"
+  },
+  "ai_linear_functions_2": {
+    "symbols": [{"name": "m"}, {"name": "b"}],
+    "unknowns": ["m", "b"],
+    "given": [
+      {"expr": "Eq(4, 0*m + b)", "label": "Graph: the line passes through (0, 4)"},
+      {"expr": "Eq(1, 4*m + b)", "label": "Graph: the line passes through (4, 1)"}
+    ],
+    "target": "m",
+    "steps": [
+      {"text": "The slope is (1 − 4)/(4 − 0)", "expr": "Eq(m, Rational(1 - 4, 4 - 0))"},
+      {"text": "The slope is −3/4", "expr": "Eq(m, Rational(-3, 4))"}
+    ],
+    "answer": "Rational(-3, 4)",
+    "choices": {"A": "Rational(-4, 3)", "B": "Rational(-3, 4)", "C": "Rational(3, 4)", "D": "4"},
+    "correct_answer": "B"
+  },
+  "bank_systems_of_equations_3": {
+    "symbols": [{"name": "x"}, {"name": "y"}],
+    "unknowns": ["x", "y"],
+    "given": [
+      {"expr": "Eq(y, x + 1)", "label": "Graph: rising line y = x + 1"},
+      {"expr": "Eq(y, -2*x + 7)", "label": "Graph: falling line y = −2x + 7"}
+    ],
+    "target": "Tuple(x, y)",
+    "steps": [
+      {"text": "The point (2, 3) is on the rising line", "expr": "Eq(3, 2 + 1)"},
+      {"text": "The point (2, 3) is on the falling line", "expr": "Eq(3, -2*2 + 7)"},
+      {"text": "The lines intersect at (2, 3), x-coordinate first", "expr": "Eq(Tuple(x, y), Tuple(2, 3))"}
+    ],
+    "answer": "Tuple(2, 3)",
+    "choices": {"A": "Tuple(0, 1)", "B": "Tuple(2, 3)", "C": "Tuple(3, 2)", "D": "Tuple(Rational(7, 2), 0)"},
+    "correct_answer": "B"
+  }
+}

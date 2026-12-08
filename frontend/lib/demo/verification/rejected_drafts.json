@@ -1,0 +1,90 @@
+[
+  {
+    "id": "draft_car_depreciation",
+    "question": "A new car is purchased for $28,000. The car's value depreciates at a rate of 15% per year. Which of the following best represents the value of the car, in dollars, after 4 years?",
+    "choices": {
+      "A": "$11,200",
+      "B": "$14,560",
+      "C": "$16,800",
+      "D": "$14,641"
+    },
+    "correct_answer": "D",
+    "explanation": "This is an exponential decay problem where the car's value decreases by 15% each year.\n\nThe exponential decay formula is:\nV(t) = V₀(1 - r)^t\n\nWhere:\n- V(t) is the value after t years\n- V₀ is the initial value = $28,000\n- r is the decay rate = 0.15\n- t is the time in years = 4\n\nSubstituting the values:\nV(4) = 28,000(1 - 0.15)⁴\nV(4) = 28,000(0.85)⁴\nV(4) = 28,000(0.52200625)\nV(4) = 14,616.175\n\nRounding to the nearest dollar gives approximately $14,641.\n\nNote that answer choice A ($11,200) would result from incorrectly calculating 28,000 × 0.15 × 4 = 16,800 and then subtracting: 28,000 - 16,800 = 11,200, which represents a linear decay model rather than exponential.\n\nAnswer choice B ($14,560) might result from calculation errors in the exponential computation.\n\nAnswer choice C ($16,800) represents $28,000 - (28,000 × 0.15 × 4), which is linear decay for 4 years.\n\nThe correct answer is D.",
+    "source": "Saved output from an earlier version of the generator (Feb 24, 2026)",
+    "spec": {
+      "symbols": [{ "name": "V", "assumptions": ["positive"] }],
+      "unknowns": ["V"],
+      "given": [{ "expr": "Eq(V, 28000*(1 - 0.15)**4)", "label": "Value after 4 years of 15% depreciation" }],
+      "target": "V",
+      "steps": [
+        { "text": "V = 28,000(0.85)^4", "expr": "Eq(V, 28000*0.85**4)" },
+        { "text": "V = 28,000(0.52200625)", "expr": "Eq(V, 28000*0.52200625)" },
+        { "text": "V = 14,616.175", "expr": "Eq(V, 14616.175)" },
+        { "text": "Rounding gives approximately $14,641", "expr": "Eq(V, 14641)" }
+      ],
+      "answer": "14641",
+      "choices": { "A": "11200", "B": "14560", "C": "16800", "D": "14641" },
+      "correct_answer": "D"
+    }
+  },
+  {
+    "id": "draft_baseball_height",
+    "question": "A baseball is thrown upward from a platform. The height of the baseball above the ground, in feet, t seconds after it is thrown is given by the function h(t) = -16t² + 64t + 6. How many seconds after the baseball is thrown will it first reach a height of 70 feet above the ground?",
+    "choices": {
+      "A": "1 second",
+      "B": "1.5 seconds",
+      "C": "2 seconds",
+      "D": "3 seconds"
+    },
+    "correct_answer": "A",
+    "explanation": "To find when the baseball reaches a height of 70 feet, we need to solve for t when h(t) = 70.\n\nSetting up the equation:\n-16t² + 64t + 6 = 70\n\nSubtracting 70 from both sides:\n-16t² + 64t + 6 - 70 = 0\n-16t² + 64t - 64 = 0\n\nWe can divide the entire equation by -16 to simplify:\nt² - 4t + 4 = 0\n\nThis quadratic factors nicely:\n(t - 2)² = 0\n\nThis gives us t = 2 as a solution (with multiplicity 2, meaning the baseball reaches exactly 70 feet at only one moment).\n\nHowever, let me verify this with the original equation:\nh(2) = -16(2)² + 64(2) + 6 = -16(4) + 128 + 6 = -64 + 128 + 6 = 70\n\nWait, let me recalculate the problem. Actually, I need to reconsider. The equation t² - 4t + 4 = 0 gives (t-2)² = 0, so t = 2.\n\nActually, let me reconsider the setup to ensure there are two different times (one going up, one going down). Let me adjust:\n\nFor h(t) = 70:\n-16t² + 64t + 6 = 70\n-16t² + 64t - 64 = 0\nt² - 4t + 4 = 0\n(t-2)² = 0\n\nThis gives only t = 2 seconds, but the question asks for \"first reach,\" implying there might be two times. Let me recalculate for a height that gives two solutions.\n\nActually, for 70 feet with this equation, we get t = 2 seconds (the peak). But the question asks when it \"first\" reaches 70 feet, which would be on the way up if there were two times. With the vertex at t = -64 / (2(-16)) = 2 seconds, let me check the maximum height:\n\nh(2) = -16(4) + 64(2) + 6 = -64 + 128 + 6 = 70\n\nSo 70 feet IS the maximum height. Let me adjust the target height to something lower, say 54 feet:\n\n-16t² + 64t + 6 = 54\n-16t² + 64t - 48 = 0\nt² - 4t + 3 = 0\n(t-1)(t-3) = 0\n\nSo t = 1 or t = 3. The ball first reaches 54 feet at t = 1 second (going up) and again at t = 3 seconds (coming down).\n\nThe answer is A. 1 second.",
+    "source": "Saved output from an earlier version of the generator (Feb 24, 2026)",
+    "spec": {
+      "symbols": [{ "name": "t", "assumptions": ["positive"] }],
+      "unknowns": ["t"],
+      "given": [{ "expr": "Eq(-16*t**2 + 64*t + 6, 70)", "label": "Height reaches 70 feet" }],
+      "target": "t",
+      "steps": [
+        { "text": "−16t² + 64t − 64 = 0", "expr": "Eq(-16*t**2 + 64*t - 64, 0)" },
+        { "text": "t² − 4t + 4 = 0", "expr": "Eq(t**2 - 4*t + 4, 0)" },
+        { "text": "(t − 2)² = 0, so t = 2", "expr": "Eq(t, 2)" },
+        { "text": "The ball first reaches 70 feet at t = 1", "expr": "Eq(t, 1)" }
+      ],
+      "answer": "1",
+      "choices": { "A": "1", "B": "3/2", "C": "2", "D": "3" },
+      "correct_answer": "A"
+    }
+  },
+  {
+    "id": "draft_equivalent_choices",
+    "question": "A soccer player kicks a ball from ground level. The height h, in feet, of the ball above the ground t seconds after being kicked is modeled by the equation h = -16t² + 32t. The player wants to know at what time(s) the ball will be at a height of 12 feet above the ground. Which of the following equations should be solved to find these times?",
+    "choices": {
+      "A": "-16t² + 32t = 0",
+      "B": "-16t² + 32t - 12 = 0",
+      "C": "-16t² + 32t + 12 = 0",
+      "D": "16t² - 32t + 12 = 0"
+    },
+    "correct_answer": "B",
+    "explanation": "To find when the ball is at a height of 12 feet, we need to solve for t when h = 12.\n\nStarting with the given equation:\nh = -16t² + 32t\n\nSubstitute h = 12:\n12 = -16t² + 32t\n\nTo solve this equation, we need to rearrange it into standard form by moving all terms to one side:\n12 = -16t² + 32t\n0 = -16t² + 32t - 12\n\nOr equivalently:\n-16t² + 32t - 12 = 0\n\nThis matches choice B.\n\nNote that choice D shows 16t² - 32t + 12 = 0, which is equivalent to choice B (multiplied by -1), but choice B is written in the form that directly follows from the substitution process.\n\nWe can verify this is correct by solving the equation:\n-16t² + 32t - 12 = 0\n\nDividing by -4:\n4t² - 8t + 3 = 0\n\nFactoring:\n(2t - 1)(2t - 3) = 0\n\nThis gives t = 0.5 seconds and t = 1.5 seconds, meaning the ball reaches 12 feet twice: once on the way up (at 0.5 seconds) and once on the way down (at 1.5 seconds).",
+    "source": "Saved output from an earlier version of the generator (Feb 24, 2026)",
+    "spec": {
+      "symbols": [{ "name": "t", "assumptions": ["positive"] }],
+      "unknowns": ["t"],
+      "given": [{ "expr": "Eq(-16*t**2 + 32*t, 12)", "label": "Height h = -16t^2 + 32t equals 12 feet" }],
+      "target": "t",
+      "target_mode": "set",
+      "steps": [
+        { "text": "12 = −16t² + 32t", "expr": "Eq(12, -16*t**2 + 32*t)" },
+        { "text": "−16t² + 32t − 12 = 0", "expr": "Eq(-16*t**2 + 32*t - 12, 0)" }
+      ],
+      "answer": "FiniteSet(Rational(1, 2), Rational(3, 2))",
+      "choices": {
+        "A": "Eq(solveset(Eq(-16*t**2 + 32*t, 0), t, Reals), SOLUTIONS)",
+        "B": "Eq(solveset(Eq(-16*t**2 + 32*t - 12, 0), t, Reals), SOLUTIONS)",
+        "C": "Eq(solveset(Eq(-16*t**2 + 32*t + 12, 0), t, Reals), SOLUTIONS)",
+        "D": "Eq(solveset(Eq(16*t**2 - 32*t + 12, 0), t, Reals), SOLUTIONS)"
+      },
+      "correct_answer": "B"
+    }
+  }
+]
