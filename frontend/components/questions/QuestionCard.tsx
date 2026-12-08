@@ -21,7 +21,7 @@ export function QuestionCard({ question, index }: QuestionCardProps) {
                 Question {index + 1}
               </span>
               <SourceBadge isReal={question.is_real} />
-              <Badge variant="outline">{question.category}</Badge>
+              <Badge variant="outline">{question.category.replace(/_/g, ' ')}</Badge>
             </div>
             <CardTitle className="text-lg">{question.question}</CardTitle>
           </div>

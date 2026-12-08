@@ -1,6 +1,7 @@
 'use client';
 
 import { ChatMessage as ChatMessageType } from '@/lib/api/types';
+import { ExportButton } from '@/components/export/ExportButton';
 import { QuestionList } from '../questions/QuestionList';
 
 interface ChatMessageProps {
@@ -25,7 +26,8 @@ export function ChatMessage({ message }: ChatMessageProps) {
         )}
 
         {message.metadata?.questions && (
-          <div className="mt-4">
+          <div className="mt-4 space-y-4">
+            <ExportButton questions={message.metadata.questions} />
             <QuestionList questions={message.metadata.questions} />
           </div>
         )}

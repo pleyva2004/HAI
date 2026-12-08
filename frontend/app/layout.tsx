@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SAT Question Generator - AI-Powered Practice Questions",
-  description: "Generate high-quality SAT practice questions with AI. Featuring style matching, difficulty calibration, and multi-model validation.",
+  title: "Hilltop Tutoring Center - AI Coach",
+  description: "AI SAT question generator for tutors, with style matching, difficulty calibration, and multi-model validation.",
 };
 
 export default function RootLayout({

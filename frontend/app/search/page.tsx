@@ -25,14 +25,14 @@ export default function SearchPage() {
     }
 
     try {
-      await searchMutation.mutateAsync({
+      const results = await searchMutation.mutateAsync({
         query,
         difficulty_min: difficultyRange[0],
         difficulty_max: difficultyRange[1],
         limit,
       });
 
-      toast.success(`Found ${searchMutation.data?.length || 0} questions`);
+      toast.success(`Found ${results.length} questions`);
     } catch (error) {
       toast.error('Search failed. Please try again.');
     }
